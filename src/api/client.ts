@@ -1,5 +1,9 @@
-// Resilient API Base URL: handles both root url (e.g. https://api.railway.app) and subpath (/api/v1)
-const rawBase = (import.meta.env.VITE_API_BASE_URL || "/api/v1").replace(/\/+$/, "");
+// Resilient API Base URL: defaults to the live Railway backend in production builds, or /api/v1 in local dev
+const DEFAULT_PROD_URL = "https://ventureblueprint-production.up.railway.app";
+const rawBase = (
+  import.meta.env.VITE_API_BASE_URL ||
+  (import.meta.env.PROD ? DEFAULT_PROD_URL : "/api/v1")
+).replace(/\/+$/, "");
 const API_BASE = rawBase.endsWith("/api/v1") ? rawBase : `${rawBase}/api/v1`;
 
 export interface ApiResponse<T = any> {
