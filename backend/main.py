@@ -24,8 +24,10 @@ from app.api.enquiries import router as enquiries_router
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Startup: ensure tables and seed data exist
+    # Startup: ensure tables, schema migrations, and seed data exist
     Base.metadata.create_all(bind=engine)
+    from app.database import migrate_db_schema
+    migrate_db_schema()
     seed_database()
     yield
     # Shutdown
