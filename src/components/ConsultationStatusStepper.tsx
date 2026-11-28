@@ -467,10 +467,14 @@ export const ConsultationStatusStepper: React.FC<Props> = ({
             </div>
 
             <div className="flex items-center gap-1.5">
-              <span className="text-[11px] font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2.5 py-1 rounded-xl border border-emerald-200 dark:border-emerald-800 flex items-center gap-1">
+              <a
+                href={`tel:${consultation.phone_number}`}
+                title={`Direct call to ${consultation.phone_number}`}
+                className="text-[11px] font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 px-2.5 py-1 rounded-xl border border-emerald-200 dark:border-emerald-800 flex items-center gap-1 transition-colors cursor-pointer"
+              >
                 <Phone className="w-3 h-3" />
                 <span>Call to: {consultation.phone_number}</span>
-              </span>
+              </a>
               {onCancel && !["Completed", "Cancelled"].includes(consultation.status) && (
                 <button
                   type="button"

@@ -75,23 +75,38 @@ class NumberedCanvas(canvas.Canvas):
 
     def draw_watermark(self):
         """
-        Draws a subtle, low-opacity watermark across the document.
-        Calibrated with alpha=0.038 to be visually elegant while strictly
-        ensuring 100% legibility of all body text, tables, and codes.
+        Draws an unmistakable, high-grade corporate watermark across the document.
+        Features prominent bold 'CORPSETU' company branding, the 'LAW • CS • CA' bridge motto,
+        and an official circular seal emblem with gold/navy accents.
         """
         self.saveState()
         try:
-            # Diagonal center watermark with subtle CorpSetu Navy tint
-            self.setFont("Helvetica-Bold", 38)
-            # Low opacity (0.038) ensures zero disturbance to content
-            self.setFillColor(colors.Color(0.043, 0.145, 0.349, alpha=0.038))
+            # Concentric circular seal emblem in center
+            self.setStrokeColor(colors.Color(0.043, 0.145, 0.349, alpha=0.065))
+            self.setLineWidth(1.5)
+            self.circle(4.25 * inch, 5.5 * inch, 2.2 * inch, stroke=1, fill=0)
+            self.setStrokeColor(colors.Color(0.773, 0.608, 0.153, alpha=0.065))  # Gold tint
+            self.setLineWidth(0.8)
+            self.circle(4.25 * inch, 5.5 * inch, 2.05 * inch, stroke=1, fill=0)
+
+            # Center diagonal bold text watermark
             self.translate(4.25 * inch, 5.5 * inch)
             self.rotate(45)
-            self.drawCentredString(0, 30, "CORPSETU")
-            self.setFont("Helvetica", 13)
+
+            # Prominent CORPSETU brand name
+            self.setFont("Helvetica-Bold", 46)
+            self.setFillColor(colors.Color(0.043, 0.145, 0.349, alpha=0.075))
+            self.drawCentredString(0, 24, "CORPSETU")
+
+            # Tagline
+            self.setFont("Helvetica-Bold", 14)
+            self.setFillColor(colors.Color(0.773, 0.608, 0.153, alpha=0.09))  # Gold
             self.drawCentredString(0, -2, "LAW • CS • CA  —  ONE BRIDGE")
+
+            # Subtitle
             self.setFont("Helvetica-Bold", 9.5)
-            self.drawCentredString(0, -24, "STATUTORY PLANNING DOSSIER  •  VERIFIED RECORD")
+            self.setFillColor(colors.Color(0.043, 0.145, 0.349, alpha=0.07))
+            self.drawCentredString(0, -22, "STATUTORY PLANNING DOSSIER  •  VERIFIED RECORD")
         finally:
             self.restoreState()
 
@@ -99,7 +114,7 @@ class NumberedCanvas(canvas.Canvas):
         self.saveState()
         try:
             self.setFont("Helvetica", 6.5)
-            self.setFillColor(colors.Color(0.25, 0.3, 0.45, alpha=0.22))
+            self.setFillColor(colors.Color(0.25, 0.3, 0.45, alpha=0.25))
             self.drawCentredString(4.25 * inch, 11 * inch - 18, "••• CORPSETU VERIFIED STATUTORY DOCUMENT • OFFICIAL COMPLIANCE BLUEPRINT •••")
             self.drawCentredString(4.25 * inch, 14, "••• LAW • CS • CA ONE BRIDGE • ALL RIGHTS RESERVED • STRICTLY CONFIDENTIAL •••")
         finally:
@@ -130,6 +145,87 @@ class NumberedCanvas(canvas.Canvas):
         self.setFont("Helvetica-Bold", 8)
         self.setFillColor(NAVY_PRIMARY)
         self.drawRightString(8.5 * inch - 48, 28, page_str)
+        self.restoreState()
+
+class ConsultationNumberedCanvas(canvas.Canvas):
+    """
+    Two-pass canvas for Consultation Summary Intake dossiers with prominent
+    CorpSetu company watermark, concentric emblem, running headers, and page numbers.
+    """
+    def __init__(self, *args, **kwargs):
+        super(ConsultationNumberedCanvas, self).__init__(*args, **kwargs)
+        self._saved_page_states = []
+
+    def showPage(self):
+        self._saved_page_states.append(dict(self.__dict__))
+        self._startPage()
+
+    def save(self):
+        num_pages = len(self._saved_page_states)
+        for state in self._saved_page_states:
+            self.__dict__.update(state)
+            self.draw_watermark()
+            self.draw_header_footer(num_pages)
+            super(ConsultationNumberedCanvas, self).showPage()
+        super(ConsultationNumberedCanvas, self).save()
+
+    def draw_watermark(self):
+        self.saveState()
+        try:
+            # Concentric circular seal emblem in center
+            self.setStrokeColor(colors.Color(0.043, 0.145, 0.349, alpha=0.065))
+            self.setLineWidth(1.5)
+            self.circle(4.25 * inch, 5.5 * inch, 2.2 * inch, stroke=1, fill=0)
+            self.setStrokeColor(colors.Color(0.773, 0.608, 0.153, alpha=0.065))
+            self.setLineWidth(0.8)
+            self.circle(4.25 * inch, 5.5 * inch, 2.05 * inch, stroke=1, fill=0)
+
+            # Center diagonal bold text watermark
+            self.translate(4.25 * inch, 5.5 * inch)
+            self.rotate(45)
+
+            self.setFont("Helvetica-Bold", 46)
+            self.setFillColor(colors.Color(0.043, 0.145, 0.349, alpha=0.075))
+            self.drawCentredString(0, 24, "CORPSETU")
+
+            self.setFont("Helvetica-Bold", 14)
+            self.setFillColor(colors.Color(0.773, 0.608, 0.153, alpha=0.09))
+            self.drawCentredString(0, -2, "LAW • CS • CA  —  ONE BRIDGE")
+
+            self.setFont("Helvetica-Bold", 9.5)
+            self.setFillColor(colors.Color(0.043, 0.145, 0.349, alpha=0.07))
+            self.drawCentredString(0, -22, "CONSULTATION INTAKE DOSSIER  •  VERIFIED RECORD")
+        finally:
+            self.restoreState()
+
+        self.saveState()
+        try:
+            self.setFont("Helvetica", 6.5)
+            self.setFillColor(colors.Color(0.25, 0.3, 0.45, alpha=0.25))
+            self.drawCentredString(4.25 * inch, 11 * inch - 16, "••• CORPSETU ADVISORY PLATFORM • VERIFIED INTAKE SUMMARY •••")
+            self.drawCentredString(4.25 * inch, 12, "••• LAW • CS • CA ONE BRIDGE • ALL RIGHTS RESERVED • STRICTLY CONFIDENTIAL •••")
+        finally:
+            self.restoreState()
+
+    def draw_header_footer(self, page_count):
+        self.saveState()
+        self.setFont("Helvetica-Bold", 7.5)
+        self.setFillColor(TEXT_MUTED)
+        self.drawString(45, 11 * inch - 28, "CORPSETU | CONSULTATION INTAKE DOSSIER")
+        self.setFont("Helvetica", 7.5)
+        self.drawRightString(8.5 * inch - 45, 11 * inch - 28, "OFFICIAL RECORD")
+        self.setStrokeColor(BORDER_COLOR)
+        self.setLineWidth(0.5)
+        self.line(45, 11 * inch - 32, 8.5 * inch - 45, 11 * inch - 32)
+
+        self.line(45, 32, 8.5 * inch - 45, 32)
+        self.setFont("Helvetica", 7.5)
+        self.setFillColor(TEXT_MUTED)
+        self.drawString(45, 22, "CORPSETU · LAW • CS • CA ONE BRIDGE — CONFIDENTIAL")
+        page_str = f"Page {self._pageNumber} of {page_count}"
+        self.setFont("Helvetica-Bold", 7.5)
+        self.setFillColor(NAVY_PRIMARY)
+        self.drawRightString(8.5 * inch - 45, 22, page_str)
         self.restoreState()
 
 def _create_styles():
@@ -873,7 +969,7 @@ def build_consultation_summary_pdf(output_path: Path, data: Dict[str, Any]) -> s
         topMargin=45,
         bottomMargin=45
     )
-    doc.build(story)
+    doc.build(story, canvasmaker=ConsultationNumberedCanvas)
 
     # Compute SHA-256 Checksum
     hasher = hashlib.sha256()
