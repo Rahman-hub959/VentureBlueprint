@@ -27,6 +27,7 @@ import {
 import { consultationsApi, ConsultationItem } from "../../api/client";
 import { useAuth } from "../../context/AuthContext";
 import { CorpSetuLogo } from "../../components/CorpSetuLogo";
+import { ConsultationStatusStepper } from "../../components/ConsultationStatusStepper";
 
 export const ConsultationsPage: React.FC = () => {
   const { user } = useAuth();
@@ -218,7 +219,7 @@ export const ConsultationsPage: React.FC = () => {
               </p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-emerald-50/60 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-left space-y-2 text-xs">
+            <div className="p-4 rounded-2xl bg-emerald-50/60 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-left space-y-2.5 text-xs">
               <div className="flex items-center justify-between">
                 <span className="text-slate-600 dark:text-slate-400 font-medium">Tracking Reference:</span>
                 <span className="font-mono font-extrabold text-[#0B2559] dark:text-white bg-white dark:bg-slate-800 px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700">
@@ -232,6 +233,30 @@ export const ConsultationsPage: React.FC = () => {
               <div className="flex items-center justify-between">
                 <span className="text-slate-600 dark:text-slate-400 font-medium">Topic:</span>
                 <span className="font-bold text-slate-900 dark:text-white truncate max-w-[220px]">{successPopup.topic}</span>
+              </div>
+
+              {/* 5-Stage Visual Progress Preview */}
+              <div className="pt-2 border-t border-emerald-200 dark:border-emerald-800/60">
+                <div className="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1.5">
+                  Advisory Turnaround Roadmap (24–48h SLA):
+                </div>
+                <div className="grid grid-cols-5 gap-1 text-center text-[9px] font-bold">
+                  <div className="p-1 rounded bg-emerald-600 text-white shadow-xs">
+                    1. Logged ✓
+                  </div>
+                  <div className="p-1 rounded bg-emerald-600 text-white shadow-xs">
+                    2. Desk ✓
+                  </div>
+                  <div className="p-1 rounded bg-[#C59B27] text-white shadow-xs animate-pulse">
+                    3. Call (Active)
+                  </div>
+                  <div className="p-1 rounded bg-slate-200 dark:bg-slate-800 text-slate-500">
+                    4. KYC
+                  </div>
+                  <div className="p-1 rounded bg-slate-200 dark:bg-slate-800 text-slate-500">
+                    5. Blueprint
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -316,188 +341,14 @@ export const ConsultationsPage: React.FC = () => {
           </button>
         </div>
       ) : (
-        <div className="space-y-4">
-          {filteredList.map((item) => {
-            const isRequested = item.status === "Requested";
-            const isConsulted = item.status === "Consulted";
-            const isNotAccepted = item.status === "Not Accepted";
-            const isCompleted = item.status === "Completed";
-            const isCancelled = item.status === "Cancelled";
-
-            return (
-              <div
-                key={item.id}
-                className="spatial-card rounded-3xl p-6 border border-slate-200/90 dark:border-slate-800 shadow-md space-y-4 hover:border-[#C59B27] transition-all"
-              >
-                {/* Header Row */}
-                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
-                  <div className="flex items-center gap-2.5 flex-wrap">
-                    <span className="font-mono font-extrabold text-sm text-[#0B2559] dark:text-white tracking-wide">
-                      {item.id}
-                    </span>
-                    <button
-                      onClick={() => handleCopyId(item.id)}
-                      className="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-slate-600"
-                      title="Copy Reference ID"
-                    >
-                      {copiedId === item.id ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
-                    </button>
-
-                    <span
-                      className={`text-[10px] font-extrabold px-2.5 py-0.5 rounded-full border ${
-                        item.pillar === "CS"
-                          ? "bg-amber-50 text-amber-900 border-amber-200 dark:bg-amber-950/60 dark:text-amber-200"
-                          : item.pillar === "CA"
-                          ? "bg-emerald-50 text-emerald-900 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-200"
-                          : item.pillar === "LAW"
-                          ? "bg-blue-50 text-blue-900 border-blue-200 dark:bg-blue-950/60 dark:text-blue-200"
-                          : "bg-purple-50 text-purple-900 border-purple-200 dark:bg-purple-950/60 dark:text-purple-200"
-                      }`}
-                    >
-                      {item.pillar === "CS"
-                        ? "CS Secretarial"
-                        : item.pillar === "CA"
-                        ? "CA / Taxation"
-                        : item.pillar === "LAW"
-                        ? "Corporate Law"
-                        : "General Advisory"}
-                    </span>
-                  </div>
-
-                  <div className="flex items-center gap-2">
-                    <span className="text-[11px] text-slate-500 font-medium">
-                      {new Date(item.created_at).toLocaleDateString("en-IN", {
-                        day: "numeric",
-                        month: "short",
-                        year: "numeric",
-                      })}
-                    </span>
-                    <span
-                      className={`text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1.5 border ${
-                        isConsulted || isCompleted
-                          ? "bg-emerald-100 text-emerald-800 border-emerald-300 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800"
-                          : isNotAccepted
-                          ? "bg-rose-100 text-rose-800 border-rose-300 dark:bg-rose-950 dark:text-rose-300 dark:border-rose-800"
-                          : isCancelled
-                          ? "bg-slate-100 text-slate-600 border-slate-300 dark:bg-slate-800 dark:text-slate-400 dark:border-slate-700"
-                          : "bg-amber-100 text-amber-800 border-amber-300 dark:bg-amber-950 dark:text-amber-300 dark:border-amber-800"
-                      }`}
-                    >
-                      {isConsulted || isCompleted ? (
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-                      ) : isNotAccepted || isCancelled ? (
-                        <X className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400" />
-                      ) : (
-                        <Clock className="w-3.5 h-3.5 animate-spin" />
-                      )}
-                      <span>
-                        {isConsulted
-                          ? "Consulted · Advisory Delivered"
-                          : isNotAccepted
-                          ? "Consulted · Not Proceeding"
-                          : isRequested
-                          ? "Requested · Team Contacting You"
-                          : item.status}
-                      </span>
-                    </span>
-                  </div>
-                </div>
-
-                {/* Content Row */}
-                <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
-                  <div className="md:col-span-7 space-y-2">
-                    <h3 className="text-base font-extrabold text-slate-900 dark:text-white">
-                      {item.topic}
-                    </h3>
-                    {item.company_name && (
-                      <div className="flex items-center gap-1.5 text-xs text-slate-700 dark:text-slate-300 font-medium">
-                        <Building2 className="w-3.5 h-3.5 text-slate-400" />
-                        <span>Company: <strong>{item.company_name}</strong></span>
-                      </div>
-                    )}
-                    {item.notes && (
-                      <p className="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed">
-                        {item.notes}
-                      </p>
-                    )}
-
-                    {/* Reassurance or Resolution Message */}
-                    {isConsulted ? (
-                      <div className="p-3 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-[11px] text-emerald-900 dark:text-emerald-300 flex items-center gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
-                        <span>
-                          <strong>Consultation Completed:</strong> Our specialist has contacted and consulted with you regarding this inquiry.
-                        </span>
-                      </div>
-                    ) : isNotAccepted ? (
-                      <div className="p-3 rounded-xl bg-rose-50/80 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-[11px] text-rose-900 dark:text-rose-300 flex items-center gap-2">
-                        <X className="w-4 h-4 text-rose-600 flex-shrink-0" />
-                        <span>
-                          <strong>File Closed:</strong> Consultation concluded (proposal not accepted or declined). You may book a new consultation anytime.
-                        </span>
-                      </div>
-                    ) : !isCompleted && !isCancelled ? (
-                      <div className="p-3 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/60 text-[11px] text-amber-900 dark:text-amber-300 flex items-center gap-2">
-                        <Sparkles className="w-4 h-4 text-[#C59B27] flex-shrink-0" />
-                        <span>
-                          <strong>Status:</strong> In a short period of time our team will contact you via phone (<strong>{item.phone_number}</strong>) and email to discuss your consultation details.
-                        </span>
-                      </div>
-                    ) : null}
-                  </div>
-
-                  {/* Expert & Booking Slot Box */}
-                  <div className="md:col-span-5 p-4 rounded-2xl bg-slate-50/80 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2 text-xs">
-                    <div className="flex items-center gap-2.5">
-                      <div className="w-8 h-8 rounded-full bg-[#0B2559] text-white flex items-center justify-center font-bold text-xs flex-shrink-0">
-                        {item.assigned_expert?.split(" ")[1]?.charAt(0) || "E"}
-                      </div>
-                      <div className="min-w-0">
-                        <div className="font-extrabold text-slate-900 dark:text-white truncate">
-                          {item.assigned_expert}
-                        </div>
-                        <div className="text-[10px] text-slate-500 truncate">
-                          {item.expert_role}
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="pt-2 border-t border-slate-200 dark:border-slate-700 space-y-1 text-[11px]">
-                      <div className="flex items-center justify-between text-slate-600 dark:text-slate-400">
-                        <span>Preferred Slot:</span>
-                        <span className="font-bold text-slate-900 dark:text-white">{item.preferred_time_slot}</span>
-                      </div>
-                      <div className="flex items-center justify-between text-slate-600 dark:text-slate-400">
-                        <span>Target Date:</span>
-                        <span className="font-bold text-slate-900 dark:text-white">{item.preferred_date}</span>
-                      </div>
-                      <div className="flex items-center justify-between text-slate-600 dark:text-slate-400">
-                        <span>Phone Callback:</span>
-                        <span className="font-bold text-slate-900 dark:text-white">{item.phone_number}</span>
-                      </div>
-                      {item.email && (
-                        <div className="flex items-center justify-between text-slate-600 dark:text-slate-400">
-                          <span>Email:</span>
-                          <span className="font-bold text-slate-900 dark:text-white truncate max-w-[150px]">{item.email}</span>
-                        </div>
-                      )}
-                    </div>
-
-                    {!isCompleted && !isCancelled && (
-                      <div className="pt-2 flex items-center justify-end">
-                        <button
-                          onClick={() => handleCancel(item.id)}
-                          className="px-3 py-1.5 rounded-xl border border-rose-200 dark:border-rose-900/60 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 text-[11px] font-bold transition-colors"
-                        >
-                          Cancel Request
-                        </button>
-                      </div>
-                    )}
-                  </div>
-                </div>
-              </div>
-            );
-          })}
+        <div className="space-y-6">
+          {filteredList.map((item) => (
+            <ConsultationStatusStepper
+              key={item.id}
+              consultation={item}
+              onCancel={handleCancel}
+            />
+          ))}
         </div>
       )}
 

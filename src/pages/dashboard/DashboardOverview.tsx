@@ -39,7 +39,8 @@ import {
 import { useAuth } from "../../context/AuthContext";
 import { useToast } from "../../context/ToastContext";
 import { ComplianceScoreRing } from "../../components/ComplianceScoreRing";
-import { projectsApi, documentsApi, complianceApi, consultationsApi } from "../../api/client";
+import { ConsultationStatusStepper } from "../../components/ConsultationStatusStepper";
+import { projectsApi, documentsApi, complianceApi, consultationsApi, ConsultationItem } from "../../api/client";
 
 export const DashboardOverview: React.FC = () => {
   const { user } = useAuth();
@@ -59,6 +60,8 @@ export const DashboardOverview: React.FC = () => {
   const [projects, setProjects] = useState<any[]>([]);
   const [documents, setDocuments] = useState<any[]>([]);
   const [tasks, setTasks] = useState<any[]>([]);
+  const [consultations, setConsultations] = useState<ConsultationItem[]>([]);
+  const [selectedConsultation, setSelectedConsultation] = useState<ConsultationItem | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [activeStage, setActiveStage] = useState<number>(0);
   const [completedDeadlines, setCompletedDeadlines] = useState<Record<string, boolean>>(() => {
@@ -218,6 +221,8 @@ export const DashboardOverview: React.FC = () => {
 
       const res = await consultationsApi.create(payload);
       setActiveConsultationModal(null);
+      setConsultations((prev) => [res, ...prev]);
+      setSelectedConsultation(res);
       setConsultationSuccessModal({
         id: res.id,
         expert: res.assigned_expert || (pillar === "CS" ? "CS Priyanjali Sen" : pillar === "CA" ? "CA Aniket Kulkarni" : "Adv. Rajesh Varma"),
@@ -247,8 +252,18 @@ export const DashboardOverview: React.FC = () => {
   useEffect(() => {
     async function loadDashboardData() {
       try {
-        const projList = await projectsApi.list();
+        const [projList, consultList] = await Promise.all([
+          projectsApi.list().catch(() => []),
+          consultationsApi.list().catch(() => []),
+        ]);
         setProjects(projList);
+        setConsultations(consultList);
+
+        if (consultList.length > 0) {
+          // Select latest active consultation (or first one)
+          const activeOnes = consultList.filter((c: ConsultationItem) => !["Completed", "Cancelled"].includes(c.status));
+          setSelectedConsultation(activeOnes.length > 0 ? activeOnes[0] : consultList[0]);
+        }
 
         if (projList.length > 0) {
           const firstProjId = projList[0].id;
@@ -490,6 +505,42 @@ export const DashboardOverview: React.FC = () => {
           </Link>
         </div>
       </div>
+
+      {/* ───────────────────────────────────────────────────────────── */}
+      {/* VISUAL STATUS STEPPER (Amazon / Swiggy Timeline)              */}
+      {/* ───────────────────────────────────────────────────────────── */}
+      {selectedConsultation ? (
+        <ConsultationStatusStepper
+          consultation={selectedConsultation}
+          allConsultations={consultations}
+          showSelector={consultations.length > 1}
+          onSelectConsultation={(item) => setSelectedConsultation(item)}
+          onViewAll={() => navigate("/consultations")}
+        />
+      ) : (
+        <div className="spatial-surface rounded-3xl p-5 sm:p-6 border border-slate-200/90 dark:border-slate-800 shadow-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 transition-colors">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-2xl bg-amber-500/10 text-[#C59B27] flex items-center justify-center flex-shrink-0">
+              <PhoneCall className="w-5 h-5" />
+            </div>
+            <div>
+              <h3 className="text-sm font-extrabold text-slate-900 dark:text-white">
+                Guaranteed 24–48 Hour Advisory Response
+              </h3>
+              <p className="text-xs text-slate-600 dark:text-slate-400">
+                Need guidance on MCA SPICe+, GST filing, or legal contracts? Book an expert consultation below to track live status from Request to Filing.
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => setActiveConsultationModal("CS")}
+            className="corpsetu-btn-gold text-xs py-2 px-4 whitespace-nowrap font-bold"
+          >
+            Request Advisory Call
+          </button>
+        </div>
+      )}
 
       {/* ───────────────────────────────────────────────────────────── */}
       {/* 3-PILLAR SERVICE SELECTOR (CS, CA, LAW) - PERFECT SQUARE CARDS */}
