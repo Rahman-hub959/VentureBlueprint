@@ -489,11 +489,11 @@ export const DashboardOverview: React.FC = () => {
 
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 z-10 w-full md:w-auto">
           <Link
-            to="/projects/new"
+            to="/consultations"
             className="corpsetu-btn-navy text-xs py-3 px-5 shadow-sm justify-center font-bold inline-flex items-center gap-2"
           >
-            <Plus className="w-4 h-4" />
-            <span>New Company Project</span>
+            <CalendarCheck className="w-4 h-4 text-corpset-gold" />
+            <span>Book Consultation</span>
           </Link>
           <Link
             to="/complaints"
@@ -838,15 +838,7 @@ export const DashboardOverview: React.FC = () => {
           {/* CS Quick Action Hub */}
           <div className="spatial-card p-6">
             <h3 className="text-xs font-bold text-slate-800 dark:text-slate-300 uppercase tracking-wider mb-4">CS Quick Actions</h3>
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-              <Link
-                to="/projects/new"
-                className="p-3.5 rounded-xl spatial-glass-pill hover:bg-emerald-50 dark:hover:bg-emerald-950/40 hover:border-emerald-300 hover:-translate-y-1 hover:shadow-md transition-all duration-200 flex flex-col items-center text-center gap-2 group"
-              >
-                <Plus className="w-5 h-5 text-emerald-600 dark:text-emerald-400 group-hover:scale-110 transition-transform" />
-                <span className="text-xs font-bold text-slate-900 dark:text-white">Create Project</span>
-              </Link>
-
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
               {activeProject ? (
                 <>
                   <Link
@@ -1114,9 +1106,9 @@ export const DashboardOverview: React.FC = () => {
                 {projects.length === 0 ? (
                   <div className="text-center py-12 text-slate-500 space-y-3">
                     <FolderKanban className="w-10 h-10 text-slate-400 mx-auto" />
-                    <p className="text-sm font-medium">No company projects created yet.</p>
-                    <Link to="/projects/new" className="corpsetu-btn-navy text-xs py-2 px-4 inline-flex font-bold">
-                      Create First Project
+                    <p className="text-sm font-medium">No company projects assigned yet.</p>
+                    <Link to="/consultations" className="corpsetu-btn-navy text-xs py-2 px-4 inline-flex font-bold">
+                      Book Advisory Desk
                     </Link>
                   </div>
                 ) : (

@@ -90,12 +90,15 @@ export const DashboardLayout: React.FC = () => {
   const navItems = [
     { label: "Dashboard", path: "/dashboard", icon: LayoutDashboard },
     ...(isAdmin
-      ? [{ label: "All Client Projects", path: "/projects", icon: FolderKanban }]
-      : [{ label: "My Projects", path: "/projects", icon: FolderKanban }]),
-    { label: "Create Project", path: "/projects/new", icon: PlusCircle },
-    ...(isAdmin
-      ? [{ label: "Consultation Requests", path: "/admin/consultations", icon: CalendarCheck }]
-      : [{ label: "Your Consultations", path: "/consultations", icon: CalendarCheck }]),
+      ? [
+          { label: "All Client Projects", path: "/projects", icon: FolderKanban },
+          { label: "Create Project", path: "/projects/new", icon: PlusCircle },
+          { label: "Consultation Requests", path: "/admin/consultations", icon: CalendarCheck },
+        ]
+      : [
+          { label: "My Projects", path: "/projects", icon: FolderKanban },
+          { label: "Your Consultations", path: "/consultations", icon: CalendarCheck },
+        ]),
     { label: "Compliance Checklist", path: `/projects/${activeProjectId}/compliance`, icon: CheckSquare },
     { label: "Generated Documents", path: `/projects/${activeProjectId}/documents`, icon: FileText },
     { label: "Role Recommendations", path: `/projects/${activeProjectId}/roles`, icon: Users },
