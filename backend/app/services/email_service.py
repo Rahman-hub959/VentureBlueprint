@@ -1,3 +1,4 @@
+from __future__ import annotations
 import os
 import json
 import smtplib
@@ -7,7 +8,7 @@ from pathlib import Path
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 from email.utils import formataddr
-from typing import Dict, Any, Optional
+from typing import Dict, Any, Optional, List
 from app.config import settings
 
 logger = logging.getLogger("corpsetu.email")
