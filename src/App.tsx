@@ -21,6 +21,7 @@ import { TermsPage } from "./pages/public/TermsPage";
 import { LoginPage } from "./pages/public/LoginPage";
 import { RegisterPage } from "./pages/public/RegisterPage";
 import { ForgotPasswordPage } from "./pages/public/ForgotPasswordPage";
+import { StatutoryGuidesPage } from "./pages/public/StatutoryGuidesPage";
 
 // Authenticated Dashboard Pages
 import { DashboardOverview } from "./pages/dashboard/DashboardOverview";
@@ -140,6 +141,7 @@ export default function App() {
                 <Route path="/features" element={<FeaturesPage />} />
                 <Route path="/domains" element={<DomainsPage />} />
                 <Route path="/faq" element={<FaqPage />} />
+                <Route path="/guides" element={<StatutoryGuidesPage />} />
                 <Route path="/contact" element={<ContactPage />} />
                 <Route path="/complaints" element={<ComplaintsPage />} />
                 <Route path="/consultations" element={<ConsultationsPage />} />
@@ -168,6 +170,7 @@ export default function App() {
                 <Route path="/projects/:id/roles" element={<RolesPage />} />
                 <Route path="/complaints" element={<ComplaintsPage />} />
                 <Route path="/consultations" element={<ConsultationsPage />} />
+                <Route path="/dashboard/guides" element={<StatutoryGuidesPage insideDashboard />} />
                 <Route path="/settings" element={<SettingsPage />} />
 
                 {/* Admin Portal */}

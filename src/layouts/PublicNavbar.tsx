@@ -18,7 +18,7 @@ export const PublicNavbar: React.FC<{ onBookConsultation?: () => void }> = ({ on
   const navLinks = [
     { label: "Services", path: "/#services" },
     { label: "Three Pillars (Law · CS · CA)", path: "/#pillars" },
-    { label: "Why Us", path: "/#why-us" },
+    { label: "Acts & PDF Guides", path: "/guides" },
     { label: "Compliance Calendar", path: "/#compliance-calendar" },
     { label: "FAQ", path: "/#faq" },
   ];
@@ -35,7 +35,7 @@ export const PublicNavbar: React.FC<{ onBookConsultation?: () => void }> = ({ on
         <nav className="hidden lg:flex items-center gap-6">
           {navLinks.map((link) => {
             const isAnchor = link.path.startsWith("/#");
-            return (
+            return isAnchor ? (
               <a
                 key={link.label}
                 href={link.path}
@@ -43,6 +43,18 @@ export const PublicNavbar: React.FC<{ onBookConsultation?: () => void }> = ({ on
               >
                 {link.label}
               </a>
+            ) : (
+              <Link
+                key={link.label}
+                to={link.path}
+                className={`text-sm font-semibold transition-colors ${
+                  location.pathname === link.path
+                    ? "text-[#C59B27] dark:text-[#E5B842]"
+                    : "text-slate-700 dark:text-slate-200 hover:text-[#C59B27] dark:hover:text-[#E5B842]"
+                }`}
+              >
+                {link.label}
+              </Link>
             );
           })}
         </nav>

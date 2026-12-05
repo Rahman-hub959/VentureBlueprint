@@ -34,6 +34,9 @@ export const PublicFooter: React.FC = () => {
           <a href="/#compliance-calendar" className="hover:text-[#C59B27] dark:hover:text-[#E5B842] font-medium transition-colors">
             Compliance Calendar
           </a>
+          <Link to="/guides" className="hover:text-[#C59B27] dark:hover:text-[#E5B842] font-semibold text-[#0B2559] dark:text-[#E5B842] transition-colors">
+            Acts &amp; PDF Guides
+          </Link>
         </div>
 
         {/* Official Portals */}

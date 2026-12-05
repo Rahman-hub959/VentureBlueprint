@@ -838,7 +838,14 @@ export const DashboardOverview: React.FC = () => {
           {/* CS Quick Action Hub */}
           <div className="spatial-card p-6">
             <h3 className="text-xs font-bold text-slate-800 dark:text-slate-300 uppercase tracking-wider mb-4">CS Quick Actions</h3>
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+              <Link
+                to="/dashboard/guides"
+                className="p-3.5 rounded-xl spatial-glass-pill hover:bg-amber-50 dark:hover:bg-amber-950/40 hover:border-amber-300 hover:-translate-y-1 hover:shadow-md transition-all duration-200 flex flex-col items-center text-center gap-2 group"
+              >
+                <BookOpen className="w-5 h-5 text-[#C59B27] group-hover:scale-110 transition-transform" />
+                <span className="text-xs font-bold text-slate-900 dark:text-white">Acts &amp; PDF Guides</span>
+              </Link>
               {activeProject ? (
                 <>
                   <Link

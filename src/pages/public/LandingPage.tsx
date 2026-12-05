@@ -28,6 +28,7 @@ import {
 import { CorpSetuLogo } from "../../components/CorpSetuLogo";
 import { ComplianceScoreRing } from "../../components/ComplianceScoreRing";
 import { InteractiveFeeEstimator } from "../../components/InteractiveFeeEstimator";
+import { STATUTORY_GUIDES } from "../../data/statutoryGuides";
 import { useToast } from "../../context/ToastContext";
 import { consultationsApi } from "../../api/client";
 
@@ -770,6 +771,90 @@ export const LandingPage: React.FC = () => {
                 Automated statutory clocks and proactive reminder calendars keep your company 100% compliant and penalty-free.
               </p>
             </div>
+          </div>
+        </div>
+      </section>
+
+
+      {/* =========================================================================
+          STATUTORY ACTS, PROCESS & STANDARD CHARGES (PDF LIBRARY)
+          ========================================================================= */}
+      <section id="statutory-guides" className="py-16 md:py-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto space-y-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="space-y-2 max-w-2xl">
+              <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#C59B27] dark:text-[#E5B842]">
+                <FileText className="w-3.5 h-3.5" /> Official Statutory Knowledge Library
+              </span>
+              <h3 className="text-2xl sm:text-3xl font-extrabold text-[#0B2559] dark:text-white tracking-tight">
+                Acts, Registration Process &amp; Standard Charges (PDFs)
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Explore concise, watermarked CorpSetu handbooks before you decide—read every rule, benefit, step, and government charge directly inside our portal or download the PDF.
+              </p>
+            </div>
+            <Link
+              to="/guides"
+              className="corpsetu-btn-navy text-xs py-2.5 px-5 inline-flex items-center gap-2 w-fit shrink-0 shadow-sm"
+            >
+              <span>Open Interactive PDF Library</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {STATUTORY_GUIDES.map((guide) => (
+              <div
+                key={guide.id}
+                className="spatial-card p-6 flex flex-col justify-between gap-4 hover:border-[#C59B27]/60 transition-all"
+              >
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-[#0B2559] dark:text-[#E5B842] border border-slate-200 dark:border-slate-700">
+                      {guide.category}
+                    </span>
+                    <span className="text-[10px] font-mono text-slate-400">
+                      {guide.pages} Pages · PDF
+                    </span>
+                  </div>
+
+                  <h4 className="text-base font-extrabold text-[#0B2559] dark:text-white leading-snug">
+                    {guide.shortTitle}
+                  </h4>
+                  <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                    {guide.summary}
+                  </p>
+
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {guide.highlights.map((tag) => (
+                      <span
+                        key={tag}
+                        className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/60"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+                  <Link
+                    to={`/guides?guide=${guide.id}`}
+                    className="text-xs font-extrabold text-[#0B2559] dark:text-[#E5B842] hover:underline inline-flex items-center gap-1"
+                  >
+                    <span>See Inside PDF</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                  <a
+                    href={guide.pdfUrl}
+                    download={guide.fileName}
+                    className="text-[11px] font-bold text-slate-600 dark:text-slate-300 hover:text-[#C59B27] px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 transition-colors"
+                  >
+                    Download PDF
+                  </a>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>

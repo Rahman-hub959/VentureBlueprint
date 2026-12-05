@@ -18,7 +18,8 @@ import {
   MessageSquareWarning,
   Scale,
   CalendarCheck,
-  Bell
+  Bell,
+  BookOpen
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { useTheme } from "../context/ThemeContext";
@@ -101,6 +102,7 @@ export const DashboardLayout: React.FC = () => {
         ]),
     { label: "Compliance Checklist", path: `/projects/${activeProjectId}/compliance`, icon: CheckSquare },
     { label: "Generated Documents", path: `/projects/${activeProjectId}/documents`, icon: FileText },
+    { label: "Acts & PDF Guides", path: "/dashboard/guides", icon: BookOpen },
     { label: "Role Recommendations", path: `/projects/${activeProjectId}/roles`, icon: Users },
     { label: "Grievances & Support", path: "/complaints", icon: MessageSquareWarning },
     { label: "Settings", path: "/settings", icon: Settings },
