@@ -313,7 +313,7 @@ export const DashboardLayout: React.FC = () => {
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Top Header Bar */}
-        <header className="h-16 px-6 glass-panel m-3 mb-0 rounded-2xl flex items-center justify-between z-10 sticky top-3 shadow-xs">
+        <header className="h-16 px-6 glass-panel m-3 mb-0 rounded-2xl flex items-center justify-between z-40 sticky top-3 shadow-xs">
           <div className="flex items-center gap-3">
             <button
               onClick={() => setMobileSidebarOpen(!mobileSidebarOpen)}
@@ -344,51 +344,58 @@ export const DashboardLayout: React.FC = () => {
               </button>
 
               {notificationsOpen && (
-                <div className="absolute right-0 top-11 w-80 sm:w-96 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xl p-4 z-50 space-y-3">
-                  <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800">
-                    <div className="flex items-center gap-1.5 font-extrabold text-xs text-[#0B2559] dark:text-white">
-                      <Bell className="w-3.5 h-3.5 text-[#C59B27]" />
-                      <span>{isAdmin ? "Admin Live Activity Alerts" : "Your Updates"}</span>
-                    </div>
-                    {unreadCount > 0 && (
-                      <button
-                        onClick={handleMarkAllRead}
-                        className="text-[11px] font-bold text-blue-600 dark:text-blue-400 hover:underline cursor-pointer"
-                      >
-                        Mark all read
-                      </button>
-                    )}
-                  </div>
-
-                  <div className="max-h-72 overflow-y-auto space-y-2">
-                    {notifications.length === 0 ? (
-                      <div className="text-center py-8 text-xs text-slate-400">
-                        No notifications yet.
+                <>
+                  <div
+                    className="fixed inset-0 z-40"
+                    onClick={() => setNotificationsOpen(false)}
+                    aria-hidden="true"
+                  />
+                  <div className="absolute right-0 top-11 w-80 sm:w-96 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xl p-4 z-50 space-y-3">
+                    <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800">
+                      <div className="flex items-center gap-1.5 font-extrabold text-xs text-[#0B2559] dark:text-white">
+                        <Bell className="w-3.5 h-3.5 text-[#C59B27]" />
+                        <span>{isAdmin ? "Admin Live Activity Alerts" : "Your Updates"}</span>
                       </div>
-                    ) : (
-                      notifications.map((n) => (
-                        <div
-                          key={n.id}
-                          onClick={() => handleMarkAsRead(n.id, n.link)}
-                          className={`p-2.5 rounded-xl border text-xs cursor-pointer transition-all space-y-1 ${
-                            n.is_read
-                              ? "bg-slate-50/60 dark:bg-slate-800/40 border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-400"
-                              : "bg-blue-50/70 dark:bg-blue-950/40 border-blue-200 dark:border-blue-900 text-slate-900 dark:text-white"
-                          }`}
+                      {unreadCount > 0 && (
+                        <button
+                          onClick={handleMarkAllRead}
+                          className="text-[11px] font-bold text-blue-600 dark:text-blue-400 hover:underline cursor-pointer"
                         >
-                          <div className="flex items-center justify-between font-bold">
-                            <span className="truncate pr-2">{n.title}</span>
-                            {!n.is_read && <span className="w-2 h-2 rounded-full bg-blue-600 flex-shrink-0" />}
-                          </div>
-                          <p className="text-[11px] leading-relaxed line-clamp-2">{n.message}</p>
-                          <div className="text-[10px] text-slate-400">
-                            {new Date(n.created_at).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" })}
-                          </div>
+                          Mark all read
+                        </button>
+                      )}
+                    </div>
+
+                    <div className="max-h-72 overflow-y-auto space-y-2">
+                      {notifications.length === 0 ? (
+                        <div className="text-center py-8 text-xs text-slate-400">
+                          No notifications yet.
                         </div>
-                      ))
-                    )}
+                      ) : (
+                        notifications.map((n) => (
+                          <div
+                            key={n.id}
+                            onClick={() => handleMarkAsRead(n.id, n.link)}
+                            className={`p-2.5 rounded-xl border text-xs cursor-pointer transition-all space-y-1 ${
+                              n.is_read
+                                ? "bg-slate-50/60 dark:bg-slate-800/40 border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-400"
+                                : "bg-blue-50/70 dark:bg-blue-950/40 border-blue-200 dark:border-blue-900 text-slate-900 dark:text-white"
+                            }`}
+                          >
+                            <div className="flex items-center justify-between font-bold">
+                              <span className="truncate pr-2">{n.title}</span>
+                              {!n.is_read && <span className="w-2 h-2 rounded-full bg-blue-600 flex-shrink-0" />}
+                            </div>
+                            <p className="text-[11px] leading-relaxed line-clamp-2">{n.message}</p>
+                            <div className="text-[10px] text-slate-400">
+                              {new Date(n.created_at).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" })}
+                            </div>
+                          </div>
+                        ))
+                      )}
+                    </div>
                   </div>
-                </div>
+                </>
               )}
             </div>
 
@@ -412,7 +419,7 @@ export const DashboardLayout: React.FC = () => {
         </header>
 
         {/* Dynamic Page Outlet */}
-        <main className="flex-1 p-4 md:p-6 overflow-y-auto z-10">
+        <main className="flex-1 p-4 md:p-6 overflow-y-auto relative z-0">
           <Outlet />
         </main>
       </div>

@@ -17,29 +17,29 @@ export const PublicNavbar: React.FC<{ onBookConsultation?: () => void }> = ({ on
 
   const navLinks = [
     { label: "Services", path: "/#services" },
-    { label: "Three Pillars (Law · CS · CA)", path: "/#pillars" },
-    { label: "Acts & PDF Guides", path: "/guides" },
-    { label: "Compliance Calendar", path: "/#compliance-calendar" },
+    { label: "Law · CS · CA", path: "/#pillars" },
+    { label: "PDF Guides", path: "/guides" },
+    { label: "Compliance", path: "/#compliance-calendar" },
     { label: "FAQ", path: "/#faq" },
   ];
 
   return (
     <header className="fixed top-0 inset-x-0 z-50 px-4 sm:px-8 py-3.5 transition-all">
-      <div className="max-w-7xl mx-auto bg-white/95 dark:bg-slate-900/95 backdrop-blur-md px-6 py-3 flex items-center justify-between border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm transition-colors">
+      <div className="max-w-7xl mx-auto bg-white/95 dark:bg-slate-900/95 backdrop-blur-md px-4 sm:px-6 py-3 flex items-center justify-between gap-4 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm transition-colors">
         {/* Brand */}
-        <Link to="/" className="flex items-center group">
+        <Link to="/" className="flex items-center group shrink-0">
           <CorpSetuLogo size="md" />
         </Link>
 
         {/* Desktop Navigation Links */}
-        <nav className="hidden lg:flex items-center gap-6">
+        <nav className="hidden lg:flex items-center gap-4 xl:gap-6 shrink-0">
           {navLinks.map((link) => {
             const isAnchor = link.path.startsWith("/#");
             return isAnchor ? (
               <a
                 key={link.label}
                 href={link.path}
-                className="text-sm font-semibold text-slate-700 dark:text-slate-200 hover:text-[#C59B27] dark:hover:text-[#E5B842] transition-colors"
+                className="text-[13px] xl:text-sm font-semibold whitespace-nowrap text-slate-700 dark:text-slate-200 hover:text-[#C59B27] dark:hover:text-[#E5B842] transition-colors"
               >
                 {link.label}
               </a>
@@ -47,7 +47,7 @@ export const PublicNavbar: React.FC<{ onBookConsultation?: () => void }> = ({ on
               <Link
                 key={link.label}
                 to={link.path}
-                className={`text-sm font-semibold transition-colors ${
+                className={`text-[13px] xl:text-sm font-semibold whitespace-nowrap transition-colors ${
                   location.pathname === link.path
                     ? "text-[#C59B27] dark:text-[#E5B842]"
                     : "text-slate-700 dark:text-slate-200 hover:text-[#C59B27] dark:hover:text-[#E5B842]"
@@ -60,13 +60,13 @@ export const PublicNavbar: React.FC<{ onBookConsultation?: () => void }> = ({ on
         </nav>
 
         {/* Right CTA Actions */}
-        <div className="hidden sm:flex items-center gap-3">
+        <div className="hidden sm:flex items-center gap-2.5 xl:gap-3 shrink-0">
           {/* Theme Toggle (Icon Only) */}
           <button
             onClick={toggleTheme}
             aria-label="Toggle theme"
             title={resolvedTheme === "dark" ? "Switch to Day Mode (Light)" : "Switch to Night Mode (Dark)"}
-            className="w-9 h-9 rounded-xl flex items-center justify-center border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 hover:border-[#C59B27]/50 transition-all duration-300 hover:rotate-12 active:scale-95 text-slate-800 dark:text-slate-100 group shadow-xs"
+            className="w-9 h-9 shrink-0 rounded-xl flex items-center justify-center border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 hover:border-[#C59B27]/50 transition-all duration-300 hover:rotate-12 active:scale-95 text-slate-800 dark:text-slate-100 group shadow-xs cursor-pointer"
           >
             {resolvedTheme === "dark" ? (
               <Sun className="w-4 h-4 text-amber-400 transform transition-transform duration-500 rotate-0 group-hover:rotate-90 group-hover:scale-110" />
@@ -86,42 +86,42 @@ export const PublicNavbar: React.FC<{ onBookConsultation?: () => void }> = ({ on
                 else window.location.href = "/#book-consultation";
               }
             }}
-            className="corpsetu-btn-gold text-xs py-2 px-3.5 shadow-sm"
+            className="corpsetu-btn-gold text-xs py-2 px-3.5 shadow-sm whitespace-nowrap shrink-0 cursor-pointer"
           >
-            <Calendar className="w-3.5 h-3.5" />
+            <Calendar className="w-3.5 h-3.5 shrink-0" />
             <span>Book Consultation</span>
           </button>
 
           {isAuthenticated ? (
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 shrink-0">
               <Link
                 to="/dashboard"
-                className="corpsetu-btn-navy text-xs py-2 px-3.5 shadow-sm"
+                className="corpsetu-btn-navy text-xs py-2 px-3.5 shadow-sm whitespace-nowrap shrink-0"
               >
-                <UserIcon className="w-3.5 h-3.5" />
-                Dashboard
+                <UserIcon className="w-3.5 h-3.5 shrink-0" />
+                <span>Dashboard</span>
               </Link>
               <button
                 onClick={logout}
-                className="text-xs text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white px-2 py-1 font-semibold"
+                className="text-xs text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white px-2 py-1 font-semibold whitespace-nowrap shrink-0 cursor-pointer"
               >
                 Sign Out
               </button>
             </div>
           ) : (
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 shrink-0">
               <Link
                 to="/login"
-                className="text-xs font-bold text-[#0B2559] dark:text-slate-200 hover:text-[#C59B27] px-3 py-1.5 transition-colors"
+                className="text-xs font-bold text-[#0B2559] dark:text-slate-200 hover:text-[#C59B27] px-2.5 py-1.5 transition-colors whitespace-nowrap shrink-0"
               >
                 Sign In
               </Link>
               <Link
                 to="/register"
-                className="corpsetu-btn-navy text-xs py-2 px-3.5 shadow-sm"
+                className="corpsetu-btn-navy text-xs py-2 px-3.5 shadow-sm whitespace-nowrap shrink-0"
               >
                 <span>Get Started</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-3.5 h-3.5 shrink-0" />
               </Link>
             </div>
           )}
@@ -141,16 +141,28 @@ export const PublicNavbar: React.FC<{ onBookConsultation?: () => void }> = ({ on
         <div className="lg:hidden mt-3 max-w-7xl mx-auto bg-white dark:bg-slate-900 p-6 rounded-2xl flex flex-col gap-4 border border-slate-200 dark:border-slate-800 shadow-lg">
           <CorpSetuLogo size="md" />
           <hr className="border-slate-100 dark:border-slate-800 my-1" />
-          {navLinks.map((link) => (
-            <a
-              key={link.label}
-              href={link.path}
-              onClick={() => setMobileMenuOpen(false)}
-              className="text-base text-slate-800 dark:text-slate-200 hover:text-[#C59B27] dark:hover:text-[#E5B842] font-semibold py-1"
-            >
-              {link.label}
-            </a>
-          ))}
+          {navLinks.map((link) => {
+            const isAnchor = link.path.startsWith("/#");
+            return isAnchor ? (
+              <a
+                key={link.label}
+                href={link.path}
+                onClick={() => setMobileMenuOpen(false)}
+                className="text-base text-slate-800 dark:text-slate-200 hover:text-[#C59B27] dark:hover:text-[#E5B842] font-semibold py-1"
+              >
+                {link.label}
+              </a>
+            ) : (
+              <Link
+                key={link.label}
+                to={link.path}
+                onClick={() => setMobileMenuOpen(false)}
+                className="text-base text-slate-800 dark:text-slate-200 hover:text-[#C59B27] dark:hover:text-[#E5B842] font-semibold py-1"
+              >
+                {link.label}
+              </Link>
+            );
+          })}
           <hr className="border-slate-100 dark:border-slate-800 my-1" />
           <div className="flex items-center justify-between">
             <span className="text-sm text-slate-800 dark:text-slate-200 font-medium">Theme Mode</span>

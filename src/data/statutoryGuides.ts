@@ -39,11 +39,11 @@ export const STATUTORY_GUIDES: StatutoryGuideItem[] = [
     fileName: "CorpSetu_EPF_Act_1952_Guide.pdf",
     pages: 2,
     summary:
-      "What the PF Act is, when 20+ employee mandatory coverage kicks in, exact 12% + 12% employer/employee contribution split, and required registration documents.",
-    highlights: ["20+ Staff Mandatory", "12% + 13% Split", "15th Monthly ECR"],
+      "What the PF Act is, when 20+ employee mandatory coverage applies, employer/employee contribution structure (According to Government Norms), and required registration documents.",
+    highlights: ["20+ Staff Mandatory", "EPFO Statutory Split", "15th Monthly ECR"],
     callout: {
-      title: "Monthly Filing Deadline & Tax Advantage",
-      text: "Monthly ECR must be filed and paid by the 15th of every following month. Employer PF contributions are 100% deductible business expenses.",
+      title: "Monthly Filing Deadline & Statutory Compliance",
+      text: "Monthly ECR must be filed and paid by the 15th of every following month. Employer PF contributions qualify for tax deduction According to Government Norms.",
     },
     sections: [
       {
@@ -55,24 +55,24 @@ export const STATUTORY_GUIDES: StatutoryGuideItem[] = [
       {
         heading: "2. Mandatory Applicability Rules",
         table: {
-          headers: ["Parameter", "Statutory Rule / Threshold"],
+          headers: ["Parameter", "Statutory Rule / Provision"],
           rows: [
-            ["Mandatory Headcount", "Any establishment employing 20 or more persons (permanent or contractual)."],
-            ["Wage Ceiling", "Mandatory for employees drawing Basic + DA up to ₹15,000/month; optional above ₹15,000."],
-            ["Voluntary Coverage", "Startups with <20 employees can opt in voluntarily via SPICe+ AGILE-PRO-S or Shram Suvidha."],
-            ["Once Covered Rule", "Once covered under EPF, compliance continues even if staff strength later drops below 20."],
+            ["Mandatory Headcount", "Any establishment employing 20 or more persons (permanent or contractual) or as notified According to Government Norms."],
+            ["Wage Ceiling", "Applicable up to statutory Basic + DA wage ceiling According to Government Norms; optional coverage above ceiling."],
+            ["Voluntary Coverage", "Startups with fewer than 20 employees can opt in voluntarily via SPICe+ AGILE-PRO-S or Shram Suvidha."],
+            ["Once Covered Rule", "Once covered under EPF, compliance continues even if staff strength later drops below threshold."],
           ],
         },
       },
       {
-        heading: "3. Contribution Split (Employee vs Employer)",
+        heading: "3. Contribution Split (According to Government Norms)",
         table: {
           headers: ["Component", "Employee Share", "Employer Share", "Purpose"],
           rows: [
-            ["EPF Account", "12.00%", "3.67%", "Employee's PF Savings Account (tax-free interest)"],
-            ["EPS (Pension)", "0.00%", "8.33%", "Employee Pension Scheme (capped at ₹15,000 wage)"],
-            ["EDLI (Life Cover)", "0.00%", "0.50%", "Group life insurance up to ₹7 Lakhs"],
-            ["Admin Charges", "0.00%", "0.50%", "EPFO statutory admin fee (min ₹500/month)"],
+            ["EPF Account", "According to Government Norms", "According to Government Norms", "Employee's PF Savings Account (interest declared annually According to Government Norms)"],
+            ["EPS (Pension)", "Nil (Employer-funded)", "According to Government Norms", "Employee Pension Scheme (subject to statutory wage cap According to Government Norms)"],
+            ["EDLI (Life Cover)", "Nil (Employer-funded)", "According to Government Norms", "Group life insurance cover up to statutory ceiling According to Government Norms"],
+            ["Admin Charges", "Nil", "According to Government Norms", "EPFO statutory admin fee (minimum fee According to Government Norms)"],
           ],
         },
       },
@@ -98,8 +98,8 @@ export const STATUTORY_GUIDES: StatutoryGuideItem[] = [
     fileName: "CorpSetu_ESI_Act_1948_Guide.pdf",
     pages: 2,
     summary:
-      "Practical uses of ESI for both employers and employees—cashless medical cover, 26-week paid maternity relief, sickness cash benefits, and ₹21,000 wage rules.",
-    highlights: ["10+ Staff Threshold", "₹21,000 Wage Limit", "3.25% + 0.75% Split"],
+      "Practical uses of ESI for both employers and employees—cashless medical cover, paid maternity relief, sickness cash benefits, and contribution rules (According to Government Norms).",
+    highlights: ["10+ Staff Threshold", "Govt Wage Ceiling", "ESIC Statutory Split"],
     callout: {
       title: "CorpSetu Advisory Tip: Tender Readiness",
       text: "Registering both EPFO & ESIC at incorporation via SPICe+ keeps your company tender-ready for enterprise and government contracts.",
@@ -108,7 +108,7 @@ export const STATUTORY_GUIDES: StatutoryGuideItem[] = [
       {
         heading: "1. Why ESI Exists & Its Practical Uses",
         paragraphs: [
-          "The ESI Act, 1948 provides cashless healthcare and social insurance for workers and their dependents. For employers, it transfers unpredictable hospitalization, maternity pay, and workplace injury liabilities onto the ESIC statutory fund for a nominal 3.25% contribution.",
+          "The ESI Act, 1948 provides cashless healthcare and social insurance for workers and their dependents. For employers, it transfers unpredictable hospitalization, maternity pay, and workplace injury liabilities onto the ESIC statutory fund at a nominal employer contribution rate prescribed According to Government Norms.",
         ],
       },
       {
@@ -116,10 +116,10 @@ export const STATUTORY_GUIDES: StatutoryGuideItem[] = [
         table: {
           headers: ["Benefit", "Employee & Employer Coverage"],
           rows: [
-            ["Full Medical Care", "100% cashless OPD, specialist care, diagnostics & hospitalization for employee + family from Day 1 (no cost cap)."],
-            ["Sickness Cash Benefit", "70% of daily wages paid in cash for up to 91 days/year during certified illness."],
-            ["Maternity Benefit", "100% wages paid for up to 26 weeks directly by ESIC — relieving small employers of payroll burden."],
-            ["Disablement & Pension", "90% wage pension for employment injury disability or fatal accident + ₹15,000 funeral expense."],
+            ["Full Medical Care", "Cashless OPD, specialist care, diagnostics & hospitalization for employee + family from Day 1 (coverage According to Government Norms)."],
+            ["Sickness Cash Benefit", "Daily wage cash compensation paid during certified illness for eligible duration According to Government Norms."],
+            ["Maternity Benefit", "Paid maternity leave wages funded directly by ESIC for statutory period According to Government Norms — relieving employers of payroll burden."],
+            ["Disablement & Pension", "Periodic wage compensation for employment injury disability or fatal accident plus funeral assistance According to Government Norms."],
           ],
         },
       },
@@ -128,9 +128,9 @@ export const STATUTORY_GUIDES: StatutoryGuideItem[] = [
         table: {
           headers: ["Rule / Field", "Statutory Provision"],
           rows: [
-            ["Employee Threshold", "10 or more employees (20 in select states/shops)."],
-            ["Gross Wage Ceiling", "Employees earning gross wages up to ₹21,000/month (₹25,000 for PwD)."],
-            ["Contribution Rates", "Employer: 3.25% | Employee: 0.75% (Total 4.00% of gross wages)."],
+            ["Employee Threshold", "10 or more employees (or state-specific establishment threshold According to Government Norms)."],
+            ["Gross Wage Ceiling", "Applicable to employees earning gross wages up to statutory ceiling (including PwD relaxation) According to Government Norms."],
+            ["Contribution Rates", "Employer Share & Employee Share: Applicable rates According to Government Norms."],
             ["Monthly Due Date", "Monthly challan payment by 15th of the following month."],
           ],
         },
@@ -152,7 +152,7 @@ export const STATUTORY_GUIDES: StatutoryGuideItem[] = [
     highlights: ["7–10 Working Days", "SPICe+ Integrated", "COI + PAN + TAN"],
     callout: {
       title: "Mandatory Post-Incorporation Deadline (INC-20A)",
-      text: "File Commencement of Business (Form INC-20A) within 180 days of incorporation after depositing share subscription capital to avoid ₹50,000+ ROC penalties.",
+      text: "File Commencement of Business (Form INC-20A) within 180 days of incorporation after depositing share subscription capital to avoid statutory ROC penalties According to Government Norms.",
     },
     sections: [
       {
@@ -164,7 +164,7 @@ export const STATUTORY_GUIDES: StatutoryGuideItem[] = [
             ["Step 2: Name Check (Part A)", "Rule 8 & Trademark check; file SPICe+ Part A with 2 name choices.", "Name reserved 20 days (1–2 Days)"],
             ["Step 3: Charter Docs", "Draft e-MOA (INC-33) and e-AOA (INC-34) for objects & governance.", "Signed electronically"],
             ["Step 4: SPICe+ Part B", "Capital structure, registered office docs, DIN allocation (up to 3).", "Core application ready"],
-            ["Step 5: AGILE-PRO-S", "Link GSTIN, EPFO, ESIC, PTax & Bank Account in INC-35 + Stamp Duty.", "Single-window filing"],
+            ["Step 5: AGILE-PRO-S", "Link GSTIN, EPFO, ESIC, PTax & Bank Account in INC-35 + Stamp Duty According to Government Norms.", "Single-window filing"],
             ["Step 6: COI, PAN & TAN", "CRC verification & approval of Certificate of Incorporation.", "Legal entity formed (3–5 Days)"],
             ["Step 7: Post-Inc Filings", "Bank deposit, ADT-1 (Auditor in 30d), and INC-20A (within 180d).", "Fully operational"],
           ],
@@ -175,7 +175,7 @@ export const STATUTORY_GUIDES: StatutoryGuideItem[] = [
         bullets: [
           "Promoters / Directors: PAN Card, Aadhaar/Passport, latest 2-month Bank Statement or utility bill, Passport Photo.",
           "Registered Office: Electricity/Water Bill (<2 months old), Rent Agreement + signed Owner NOC.",
-          "Capital Structure: Authorized & Paid-up Share Capital split (e.g., ₹1,00,000 = 10,000 shares @ ₹10).",
+          "Capital Structure: Authorized & Paid-up Share Capital allocation structured According to Government Norms / MOA provisions.",
         ],
       },
     ],
@@ -195,7 +195,7 @@ export const STATUTORY_GUIDES: StatutoryGuideItem[] = [
     highlights: ["1 Member + 1 Nominee", "Limited Liability", "Easy Pvt Ltd Conversion"],
     callout: {
       title: "OPC vs Private Limited Decision Rule",
-      text: "Choose OPC for solo control and limited liability without a co-founder; choose Private Limited if you plan to raise VC/angel capital or issue ESOPs.",
+      text: "Choose OPC for solo control and limited liability without a co-founder; choose Private Limited if you plan to raise external equity funding or issue ESOPs.",
     },
     sections: [
       {
@@ -203,11 +203,11 @@ export const STATUTORY_GUIDES: StatutoryGuideItem[] = [
         table: {
           headers: ["Rule", "Statutory Provision (Companies Act, 2013)"],
           rows: [
-            ["Shareholder / Member", "1 natural person who is an Indian Citizen & Resident in India (≥120 days stay in previous FY)."],
+            ["Shareholder / Member", "1 natural person who is an Indian Citizen & Resident in India (minimum stay threshold According to Government Norms)."],
             ["Board of Directors", "Minimum 1 Director (the founder); up to 15 directors can be appointed without adding shareholders."],
             ["Mandatory Nominee", "1 Nominee must be appointed in Form INC-3 to inherit membership in case of death/incapacity."],
             ["1-OPC Limit", "An individual cannot form or be nominee in more than 1 OPC simultaneously."],
-            ["Voluntary Conversion", "Can convert to Private Limited anytime (earlier 2-year / ₹50L capital lock-ins removed by MCA)."],
+            ["Voluntary Conversion", "Can convert to Private Limited anytime (previous turnover/capital lock-ins relaxed According to Government Norms)."],
           ],
         },
       },
@@ -218,15 +218,16 @@ export const STATUTORY_GUIDES: StatutoryGuideItem[] = [
           rows: [
             ["Founders Required", "1 Member + 1 Nominee", "Min 2 Shareholders + 2 Directors"],
             ["VC Fundraising / ESOPs", "Not directly permitted", "Preferred by Angels, VCs & ESOP plans"],
-            ["Board Meetings", "1 per half-year (if single director)", "Minimum 4 Board Meetings per year"],
-            ["Annual ROC Filings", "AOC-4, MGT-7A (Cash Flow exempt)", "AOC-4, MGT-7, Statutory Audit, ADT-1"],
+            ["Board Meetings", "Minimum 1 per half-year (if single director)", "Minimum 4 Board Meetings per year"],
+            ["Annual Filings", "AOC-4, MGT-7A (Cash Flow exempt)", "AOC-4, MGT-7, Statutory Audit, ADT-1"],
+            ["Corporate Tax Rate", "Applicable rate + surcharge/cess According to Government Norms", "Applicable rate + surcharge/cess According to Government Norms"],
           ],
         },
       },
       {
         heading: "3. Mandatory Director Compliances",
         bullets: [
-          "DIR-3 KYC: Annual DIN verification before 30th September (₹5,000 penalty per DIN if missed).",
+          "DIR-3 KYC: Annual DIN verification before 30th September (late fee applies According to Government Norms).",
           "MBP-1 & DIR-8: Annual director interest & non-disqualification disclosures.",
           "Statutory Audit: Compulsory CA audit and AOC-4 / MGT-7A filing every financial year.",
         ],
@@ -244,46 +245,46 @@ export const STATUTORY_GUIDES: StatutoryGuideItem[] = [
     fileName: "CorpSetu_Standard_Company_Charges.pdf",
     pages: 2,
     summary:
-      "Transparent breakdown of Government MCA fees, State Stamp Duty variations, DSC & PAN/TAN costs, market setup benchmarks, and yearly CA/CS compliance costs.",
-    highlights: ["Zero MCA Fee ≤ ₹15L", "State Stamp Duty Breakdown", "Annual Budget Guide"],
+      "Structured reference to Government MCA fees, State Stamp Duty variations, DSC & PAN/TAN components, registration scopes, and yearly CA/CS filings (According to Government Norms).",
+    highlights: ["MCA Govt Fee Rules", "State Stamp Duty Slabs", "Annual Compliance Scope"],
     callout: {
-      title: "Need an Exact State-Wise Fee Breakup?",
-      text: "State Stamp Duty varies from ₹1,500 (Delhi) to ₹10,000+ (Maharashtra/Kerala). Use CorpSetu's Fee Estimator or book a free CA/CS review for an exact quote.",
+      title: "Request an Exact State-Wise Fee Breakup?",
+      text: "Because State Stamp Duty and statutory slabs vary across States and Authorized Capital, use CorpSetu's Estimator or book a complimentary CA/CS review for an exact quote.",
     },
     sections: [
       {
-        heading: "1. Direct Government & Statutory Fees (₹1L Capital)",
+        heading: "1. Direct Government & Statutory Fee Components",
         table: {
-          headers: ["Component", "Govt / Statutory Cost", "Notes"],
+          headers: ["Component", "Applicable Statutory Charge", "Governing Rule"],
           rows: [
-            ["Class-3 DSC (2 Directors)", "₹1,500 – ₹3,000", "Includes USB e-Token + 2-year validity"],
-            ["SPICe+ Part A Name Fee", "₹1,000", "Fixed MCA fee (up to 2 proposed names)"],
-            ["MCA SPICe+ Registration", "₹0 (for capital ≤ ₹15L)", "ROC fee waived for small capital; Stamp Duty applies"],
-            ["PAN & TAN Issuance", "₹143", "₹66 PAN + ₹77 TAN integrated inside SPICe+"],
-            ["State Stamp Duty", "₹1,200 – ₹10,000+", "Depends on state of Registered Office & capital"],
+            ["Class-3 DSC (Directors)", "According to Government Norms", "Issued by licensed Certifying Authorities with USB e-Token per director"],
+            ["SPICe+ Part A Name Fee", "According to Government Norms", "Fixed MCA application fee (allows 2 proposed names)"],
+            ["MCA SPICe+ Registration", "According to Government Norms", "Based on Authorized Capital slab & small-company exemptions"],
+            ["PAN & TAN Issuance", "According to Government Norms", "Auto-computed inside integrated SPICe+ application"],
+            ["State Stamp Duty", "According to Government Norms", "Depends on state of Registered Office & Authorized Capital"],
           ],
         },
       },
       {
-        heading: "2. Indicative Market Setup Packages",
+        heading: "2. Standard Setup & Compliance Scopes",
         table: {
-          headers: ["Service Scope", "Timeline", "Indicative All-Inclusive Benchmark"],
+          headers: ["Service Scope", "Timeline", "Fee Structure"],
           rows: [
-            ["Private Limited Company", "7–10 Days", "₹6,999 – ₹12,999 (varies by state stamp duty)"],
-            ["One Person Company (OPC)", "7–10 Days", "₹5,999 – ₹9,999 (1 Director + Nominee DSC)"],
-            ["LLP Registration", "7–12 Days", "₹5,499 – ₹8,999 (incl. DPIN & LLP Agreement)"],
-            ["GST + MSME Udyam", "3–7 Days", "₹1,499 – ₹2,999 (zero govt fee)"],
-            ["EPF + ESI Registration", "3–5 Days", "₹2,499 – ₹4,500 (combined employer codes)"],
-            ["Trademark Filing (TM-A)", "1–2 Days", "₹4,500 Govt Fee (MSME) + ₹2,500–₹4,000 Prof. Fee"],
+            ["Private Limited Company", "7–10 Days", "According to Government Norms + Advisory Scope (based on State Stamp Duty)"],
+            ["One Person Company (OPC)", "7–10 Days", "According to Government Norms + Advisory Scope (1 Director + Nominee DSC)"],
+            ["LLP Registration", "7–12 Days", "According to Government Norms + Advisory Scope (incl. DPIN & LLP Agreement)"],
+            ["GST + MSME Udyam", "3–7 Days", "According to Government Norms (zero statutory portal fee; advisory verification)"],
+            ["EPF + ESI Registration", "3–5 Days", "According to Government Norms + Filing Scope"],
+            ["Trademark Filing (TM-A)", "1–2 Days", "According to Government Norms (based on MSME/Startup vs Corporate applicant)"],
           ],
         },
       },
       {
         heading: "3. Yearly Compliance Costs to Plan For",
         bullets: [
-          "Annual ROC Filings (AOC-4, MGT-7, ADT-1, INC-20A): ₹8,000 – ₹18,000/year.",
-          "Statutory CA Audit & Corporate ITR: ₹10,000 – ₹25,000/year for early-stage companies.",
-          "Director DIR-3 KYC: ₹500 – ₹1,000 per director annually.",
+          "Annual ROC Filings (AOC-4, MGT-7, ADT-1, INC-20A): Statutory fees & late penalties apply According to Government Norms.",
+          "Statutory CA Audit & Corporate ITR: Mandatory for every Pvt Ltd & OPC; statutory tax slabs apply According to Government Norms.",
+          "Director DIR-3 KYC: Mandatory annual verification before 30 Sept (late fee applies According to Government Norms).",
         ],
       },
     ],
