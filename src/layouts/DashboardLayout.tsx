@@ -419,7 +419,7 @@ export const DashboardLayout: React.FC = () => {
         </header>
 
         {/* Dynamic Page Outlet */}
-        <main className="flex-1 p-4 md:p-6 overflow-y-auto relative z-0">
+        <main className="flex-1 p-4 md:p-6 relative z-0">
           <Outlet />
         </main>
       </div>

@@ -47,7 +47,10 @@
 }
 
 @layer base {
-  html { scroll-behavior: smooth; }
+  html {
+    scroll-behavior: auto;
+    overscroll-behavior-y: none;
+  }
   body {
     background-color: var(--bg-primary, #ffffff);
     color: var(--text-primary, #000000);

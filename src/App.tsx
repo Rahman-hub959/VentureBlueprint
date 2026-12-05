@@ -39,6 +39,7 @@ import { ConsultationsPage } from "./pages/consultations/ConsultationsPage";
 
 // Global Widgets
 import { LiveChatWidget } from "./components/LiveChatWidget";
+import { SmoothScrollManager } from "./components/SmoothScrollManager";
 
 // Application Error Boundary
 interface ErrorBoundaryProps {
@@ -132,6 +133,7 @@ export default function App() {
           <ToastProvider>
             <LiveChatWidget />
             <BrowserRouter>
+            <SmoothScrollManager />
             <Routes>
               {/* Public Layout & Pages */}
               <Route element={<PublicLayout />}>
