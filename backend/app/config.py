@@ -39,8 +39,8 @@ class Settings(BaseSettings):
     SMTP_SSL: bool = os.getenv("SMTP_SSL", "false").lower() in ("true", "1", "yes")
     SMTP_FROM: str = os.getenv("SMTP_FROM", "no-reply@corpsetu.in")
     SMTP_FROM_NAME: str = os.getenv("SMTP_FROM_NAME", "CorpSetu Corporate Advisory Suite")
-    PORTAL_URL: str = os.getenv("PORTAL_URL", "https://venture-blueprint-mauve.vercel.app")
-    BACKEND_URL: str = os.getenv("BACKEND_URL", "https://ventureblueprint-production.up.railway.app")
+    PORTAL_URL: str = os.getenv("PORTAL_URL", "https://corpsetu.vercel.app")
+    BACKEND_URL: str = os.getenv("BACKEND_URL", "https://corpsetu-production.up.railway.app")
 
     model_config = SettingsConfigDict(env_file=".env", case_sensitive=True, extra="ignore")
 

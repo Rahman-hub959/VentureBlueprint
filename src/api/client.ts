@@ -1,5 +1,5 @@
 // Resilient API Base URL: defaults to the live Railway backend in production builds, or /api/v1 in local dev
-const DEFAULT_PROD_URL = "https://ventureblueprint-production.up.railway.app";
+const DEFAULT_PROD_URL = "https://corpsetu-production.up.railway.app";
 const rawBase = (
   import.meta.env.VITE_API_BASE_URL ||
   (import.meta.env.PROD ? DEFAULT_PROD_URL : "/api/v1")
