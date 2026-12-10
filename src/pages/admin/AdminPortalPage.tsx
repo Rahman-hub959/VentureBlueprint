@@ -388,17 +388,18 @@ export const AdminPortalPage: React.FC = () => {
       </div>
 
       {/* Clean Business Navigation Tabs */}
-      <div className="flex items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-2 overflow-x-auto">
+      <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
         {[
           { id: "projects", label: `Client Projects (${projects.length})` },
-          { id: "tracker", label: `Client Services Tracker (${serviceDossiers.length})` },
-          { id: "enquiries", label: `Enquiries & Leads (${enquiries.length})` },
-          { id: "activity", label: `Active Users (${activityOverview?.online_count ?? 0} Online)` },
+          { id: "tracker", label: `Services Tracker (${serviceDossiers.length})` },
+          { id: "enquiries", label: `Enquiries (${enquiries.length})` },
+          { id: "activity", label: `Active Users (${activityOverview?.online_count ?? 0})` },
           { id: "controls", label: "Website Controls" },
           { id: "consultations", label: `Consultations (${consultations.length})` },
-          { id: "overview", label: "Operations Overview" },
+          { id: "overview", label: "Operations" },
           { id: "grievances", label: `Grievances (${complaints.length})` },
           { id: "audit", label: "Audit Logs" },
+          { id: "health", label: "System Health" },
         ].map((tab) => (
           <button
             key={tab.id}
@@ -1689,7 +1690,7 @@ export const AdminPortalPage: React.FC = () => {
                         {/* Structured Table PDF Download */}
                         <div className="mt-1.5">
                           <a
-                            href={`/api/v1/consultations/${item.id}/pdf`}
+                            href={consultationsApi.getPdfUrl(item.id, item.pdf_summary_url)}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 text-[#C59B27] border border-amber-500/30 text-[10px] font-extrabold transition-all"
@@ -2373,13 +2374,19 @@ export const AdminPortalPage: React.FC = () => {
               <div className="text-base font-extrabold text-emerald-700 dark:text-emerald-400">
                 {health?.database === "Connected" ? "Connected & Healthy" : health?.database || "Connected"}
               </div>
-              <p className="text-[11px] text-emerald-600 dark:text-emerald-400 mt-1">SQLite Local Vault</p>
+              <p className="text-[11px] text-emerald-600 dark:text-emerald-400 mt-1">
+                {health?.storage?.writable ? "Managed Database & Storage Writable" : "Primary Persistent Database"}
+              </p>
             </div>
 
             <div className="p-5 rounded-2xl bg-blue-50/60 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800">
               <span className="text-xs text-blue-800 dark:text-blue-300 font-bold block mb-1">API &amp; Dispatch Engine</span>
-              <div className="text-base font-extrabold text-blue-700 dark:text-blue-400">Operational (FastAPI)</div>
-              <p className="text-[11px] text-blue-600 dark:text-blue-400 mt-1">Active on localhost:8000</p>
+              <div className="text-base font-extrabold text-blue-700 dark:text-blue-400">
+                {health?.status === "healthy" ? "Operational (FastAPI)" : "FastAPI Engine"}
+              </div>
+              <p className="text-[11px] text-blue-600 dark:text-blue-400 mt-1">
+                Status: {health?.status || "healthy"}
+              </p>
             </div>
 
             <div className="p-5 rounded-2xl bg-purple-50/60 dark:bg-purple-950/40 border border-purple-200 dark:border-purple-800">

@@ -4,7 +4,19 @@ const rawBase = (
   import.meta.env.VITE_API_BASE_URL ||
   (import.meta.env.PROD ? DEFAULT_PROD_URL : "/api/v1")
 ).replace(/\/+$/, "");
-const API_BASE = rawBase.endsWith("/api/v1") ? rawBase : `${rawBase}/api/v1`;
+export const API_BASE = rawBase.endsWith("/api/v1") ? rawBase : `${rawBase}/api/v1`;
+
+/**
+ * Resolves a backend API path (such as /api/v1/consultations/{id}/pdf) into an
+ * absolute URL targeting the configured backend origin in production builds.
+ */
+export function resolveApiUrl(pathOrUrl: string): string {
+  if (/^https?:\/\//i.test(pathOrUrl)) return pathOrUrl;
+  if (pathOrUrl.startsWith("/api/v1")) {
+    return `${API_BASE}${pathOrUrl.slice("/api/v1".length)}`;
+  }
+  return `${API_BASE}${pathOrUrl.startsWith("/") ? pathOrUrl : `/${pathOrUrl}`}`;
+}
 
 export interface ApiResponse<T = any> {
   data?: T;
@@ -80,6 +92,26 @@ export const authApi = {
       body: JSON.stringify(payload),
     }),
   getMe: () => apiRequest<any>("/auth/me"),
+  updateMe: (payload: { full_name?: string; phone_number?: string; preferences?: Record<string, any> }) =>
+    apiRequest<any>("/auth/me", {
+      method: "PUT",
+      body: JSON.stringify(payload),
+    }),
+  changePassword: (payload: { current_password: string; new_password: string }) =>
+    apiRequest<{ status: string; message: string }>("/auth/change-password", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
+  forgotPassword: (payload: { email: string }) =>
+    apiRequest<{ status?: string; message: string; dev_code?: string }>("/auth/forgot-password", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
+  resetPassword: (payload: { email: string; token: string; new_password: string }) =>
+    apiRequest<{ status?: string; message: string }>("/auth/reset-password", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
 };
 
 // Projects API
@@ -501,6 +533,8 @@ export const consultationsApi = {
     apiRequest<ConsultationItem>(`/consultations/${id}/share-expert`, { method: "POST", body: JSON.stringify(data) }),
   sendDocument: (id: string, data: { document_title?: string; document_format?: string; custom_message?: string }) =>
     apiRequest<ConsultationItem>(`/consultations/${id}/send-document`, { method: "POST", body: JSON.stringify(data) }),
+  getPdfUrl: (id: string, rawUrl?: string) =>
+    resolveApiUrl(rawUrl || `/api/v1/consultations/${id}/pdf`),
 };
 
 // Complaints & Grievances API

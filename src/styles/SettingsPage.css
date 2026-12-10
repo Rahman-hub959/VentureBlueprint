@@ -173,3 +173,6 @@ textarea.st-input { min-height: 96px; resize: vertical; }
 .st-page[data-theme="dark"] .st-theme { background:#111827; border-color:#374151; color:#E8EEF8; }
 .st-page[data-theme="dark"] .st-theme.is-selected { background:#263F39; border-color:#75C6A5; }
 .st-page[data-theme="dark"] .st-muted, .st-page[data-theme="dark"] .st-hint { color:#AAB6C8; }
+.st-page[data-theme="dark"] .st-dialog { background:#1F2937; color:#E8EEF8; border:1px solid #374151; }
+.st-page[data-theme="dark"] .st-dialog__body { color:#D5DEEA; }
+.st-page[data-theme="dark"] .st-btn--secondary { background:#111827; color:#E8EEF8; border-color:#4B5563; }

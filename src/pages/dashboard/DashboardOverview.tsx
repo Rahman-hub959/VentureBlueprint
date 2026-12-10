@@ -229,7 +229,7 @@ export const DashboardOverview: React.FC = () => {
         topic: res.topic,
         email: res.email || user?.email || "your email",
         pillar: res.pillar,
-        pdf_url: res.pdf_summary_url || `/api/v1/consultations/${res.id}/pdf`,
+        pdf_url: consultationsApi.getPdfUrl(res.id, res.pdf_summary_url),
       });
       showToast("Consultation registered! Structured PDF summary generated.", "success");
     } catch (err: any) {
@@ -566,7 +566,7 @@ export const DashboardOverview: React.FC = () => {
               handleSelectPillar("CS");
               setActiveConsultationModal("CS");
             }}
-            className={`w-full aspect-square p-5 sm:p-6 rounded-3xl text-left transition-all duration-300 flex flex-col justify-between cursor-pointer relative overflow-hidden group shadow-md hover:shadow-xl ${
+            className={`w-full min-h-[310px] lg:min-h-[340px] p-5 sm:p-6 rounded-3xl text-left transition-all duration-300 flex flex-col justify-between cursor-pointer relative overflow-hidden group shadow-md hover:shadow-xl ${
               activePillar === "CS"
                 ? "spatial-card-gold ring-2 ring-emerald-500/50"
                 : "spatial-surface border border-slate-200 dark:border-slate-800 hover:border-emerald-400"
@@ -636,7 +636,7 @@ export const DashboardOverview: React.FC = () => {
               handleSelectPillar("CA");
               setActiveConsultationModal("CA");
             }}
-            className={`w-full aspect-square p-5 sm:p-6 rounded-3xl text-left transition-all duration-300 flex flex-col justify-between cursor-pointer relative overflow-hidden group shadow-md hover:shadow-xl ${
+            className={`w-full min-h-[310px] lg:min-h-[340px] p-5 sm:p-6 rounded-3xl text-left transition-all duration-300 flex flex-col justify-between cursor-pointer relative overflow-hidden group shadow-md hover:shadow-xl ${
               activePillar === "CA"
                 ? "spatial-card-gold ring-2 ring-amber-500/50"
                 : "spatial-surface border border-slate-200 dark:border-slate-800 hover:border-amber-400"
@@ -706,7 +706,7 @@ export const DashboardOverview: React.FC = () => {
               handleSelectPillar("LAW");
               setActiveConsultationModal("LAW");
             }}
-            className={`w-full aspect-square p-5 sm:p-6 rounded-3xl text-left transition-all duration-300 flex flex-col justify-between cursor-pointer relative overflow-hidden group shadow-md hover:shadow-xl ${
+            className={`w-full min-h-[310px] lg:min-h-[340px] p-5 sm:p-6 rounded-3xl text-left transition-all duration-300 flex flex-col justify-between cursor-pointer relative overflow-hidden group shadow-md hover:shadow-xl ${
               activePillar === "LAW"
                 ? "spatial-card-navy ring-2 ring-blue-500/50"
                 : "spatial-surface border border-slate-200 dark:border-slate-800 hover:border-blue-400"
@@ -1344,8 +1344,31 @@ export const DashboardOverview: React.FC = () => {
               <div className="flex items-center justify-between pt-2">
                 <span className="text-xs text-slate-500 dark:text-slate-400">Section 234B &amp; 234C interest penalty applies on delay</span>
                 <button
-                  onClick={() => alert(`Advance Tax Calculation of ₹${calculatedTax} for FY 2026-27 downloaded as schedule.`)}
-                  className="p-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold hover:bg-slate-50 dark:hover:bg-slate-800 inline-flex items-center gap-1.5"
+                  onClick={() => {
+                    const csv = [
+                      "CorpSetu — Advance Tax Computation Schedule (FY 2026-27)",
+                      `Annual Business Turnover,INR ${taxTurnover.toLocaleString("en-IN")}`,
+                      `Estimated Net Taxable Profit,INR ${estimatedProfit.toLocaleString("en-IN")}`,
+                      "Company Tax Regime,Sec 115BAA Base 22% + Surcharge",
+                      `Estimated Tax Liability,INR ${calculatedTax.toLocaleString("en-IN")}`,
+                      "",
+                      "Installment Due Date,Cumulative Statutory %,Cumulative Amount",
+                      `15 June,15%,INR ${advanceTaxQ1.toLocaleString("en-IN")}`,
+                      `15 September,45%,INR ${advanceTaxQ2.toLocaleString("en-IN")}`,
+                      `15 December,75%,INR ${advanceTaxQ3.toLocaleString("en-IN")}`,
+                      `15 March,100%,INR ${advanceTaxQ4.toLocaleString("en-IN")}`,
+                    ].join("\n");
+                    const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+                    const a = document.createElement("a");
+                    a.href = url;
+                    a.download = "CorpSetu_Advance_Tax_Schedule_FY26_27.csv";
+                    document.body.appendChild(a);
+                    a.click();
+                    a.remove();
+                    URL.revokeObjectURL(url);
+                    showToast("Advance Tax computation schedule downloaded (.csv)!", "success");
+                  }}
+                  className="p-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold hover:bg-slate-50 dark:hover:bg-slate-800 inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Export Tax Computation</span>
@@ -1561,8 +1584,30 @@ export const DashboardOverview: React.FC = () => {
                   <div className="flex items-center justify-between pt-2">
                     <span className="text-xs text-slate-500">Stamp Duty: Applicable state e-stamp required</span>
                     <button
-                      onClick={() => alert("Founder Vesting Agreement draft successfully compiled into your project documents vault.")}
-                      className="corpsetu-btn-navy px-4 py-2 text-xs font-bold inline-flex items-center gap-1.5"
+                      onClick={() => {
+                        const draftText = [
+                          "CORPSETU — FOUNDER SHARE VESTING & CLIFF AGREEMENT (DRAFT TEMPLATE)",
+                          "Law · CS · CA — One Bridge | www.corpsetu.com",
+                          "====================================================================",
+                          `Entity / Client: ${activeProject?.name || "[Company Name Private Limited]"}`,
+                          `Prepared For: ${user?.full_name || "Founder"}`,
+                          "Vesting Schedule: 4 Years Total | 1-Year Cliff | Monthly / Quarterly Post-Cliff",
+                          "Leaver Provisions: Good Leaver vs Bad Leaver Buyback Clause (Companies Act, 2013)",
+                          "Lock-in & Non-Compete: Standard Promoter Equity Transfer Restrictions",
+                          "",
+                          "NOTE: Customize stamp duty & share count with your CorpSetu Corporate Advocate before e-Sign.",
+                        ].join("\n");
+                        const url = URL.createObjectURL(new Blob([draftText], { type: "text/plain;charset=utf-8" }));
+                        const a = document.createElement("a");
+                        a.href = url;
+                        a.download = "CorpSetu_Founder_Vesting_Agreement_Draft.txt";
+                        document.body.appendChild(a);
+                        a.click();
+                        a.remove();
+                        URL.revokeObjectURL(url);
+                        showToast("Founder Vesting Agreement draft downloaded!", "success");
+                      }}
+                      className="corpsetu-btn-navy px-4 py-2 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
                     >
                       <FileText className="w-3.5 h-3.5" />
                       <span>Generate Statutory Agreement</span>
@@ -1593,8 +1638,29 @@ export const DashboardOverview: React.FC = () => {
                   <div className="flex items-center justify-between pt-2">
                     <span className="text-xs text-slate-500">Ready for digital sign via e-Sign / Aadhaar OTP</span>
                     <button
-                      onClick={() => alert("Bilateral NDA successfully compiled into your project documents vault.")}
-                      className="corpsetu-btn-navy px-4 py-2 text-xs font-bold inline-flex items-center gap-1.5"
+                      onClick={() => {
+                        const ndaText = [
+                          "CORPSETU — MUTUAL BILATERAL NON-DISCLOSURE AGREEMENT (NDA TEMPLATE)",
+                          "Law · CS · CA — One Bridge | Arbitration & Conciliation Act, 1996",
+                          "====================================================================",
+                          `Disclosing / Receiving Party: ${activeProject?.name || "[Company Name]"} (${user?.full_name || "Authorized Signatory"})`,
+                          "Confidentiality Term: 3 Years from Execution Date",
+                          "Scope: Software Architecture, Financial Models, Client Lists, IP & Cap Table",
+                          "Governing Law: Laws of the Republic of India",
+                          "",
+                          "NOTE: Have your CorpSetu Legal Desk review party PAN/CIN details prior to execution.",
+                        ].join("\n");
+                        const url = URL.createObjectURL(new Blob([ndaText], { type: "text/plain;charset=utf-8" }));
+                        const a = document.createElement("a");
+                        a.href = url;
+                        a.download = "CorpSetu_Mutual_Bilateral_NDA_Template.txt";
+                        document.body.appendChild(a);
+                        a.click();
+                        a.remove();
+                        URL.revokeObjectURL(url);
+                        showToast("Bilateral NDA template downloaded!", "success");
+                      }}
+                      className="corpsetu-btn-navy px-4 py-2 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
                     >
                       <Download className="w-3.5 h-3.5" />
                       <span>Download NDA Template</span>
@@ -2215,7 +2281,7 @@ export const DashboardOverview: React.FC = () => {
             {/* Mandatory Structured Table PDF Download Link */}
             <div className="pt-1">
               <a
-                href={consultationSuccessModal.pdf_url || `/api/v1/consultations/${consultationSuccessModal.id}/pdf`}
+                href={consultationsApi.getPdfUrl(consultationSuccessModal.id, consultationSuccessModal.pdf_url)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full corpsetu-btn-gold py-3 text-xs font-extrabold justify-center flex items-center gap-2 shadow-md cursor-pointer"

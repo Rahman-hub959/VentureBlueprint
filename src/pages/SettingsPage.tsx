@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ChangeEvent, type KeyboardEvent, type ReactNode } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
-import { projectsApi, adminApi, PlatformSettings } from '../api/client';
+import { projectsApi, adminApi, authApi, PlatformSettings } from '../api/client';
 import '../styles/SettingsPage.css';
 
 /* ---------- Types ---------- */
@@ -200,19 +200,31 @@ function ConfirmDialog({ d, onCancel }: { d: Extract<DialogState, { kind: 'confi
 function PasswordDialog({ onClose, onDone }: { onClose: () => void; onDone: () => void }) {
   const [form, setForm] = useState({ current: '', next: '', confirm: '' });
   const [error, setError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
   const score = [form.next.length >= 8, /[a-z]/.test(form.next) && /[A-Z]/.test(form.next), /\d/.test(form.next), /[^A-Za-z0-9]/.test(form.next)].filter(Boolean).length;
   const set = (k: keyof typeof form) => (e: ChangeEvent<HTMLInputElement>) => setForm((f) => ({ ...f, [k]: e.target.value }));
-  const submit = () => {
+  const submit = async () => {
     if (!form.current) return setError('Enter your current password.');
     if (form.next.length < 8 || score < 3) return setError('Use at least 8 characters with upper and lower case letters and a number.');
     if (form.next === form.current) return setError('Choose a password you have not used here before.');
     if (form.next !== form.confirm) return setError('The new passwords do not match.');
-    onDone();
+    try {
+      setSubmitting(true);
+      setError('');
+      await authApi.changePassword({ current_password: form.current, new_password: form.next });
+      onDone();
+    } catch (err: any) {
+      setError(err?.message || 'Could not update password.');
+    } finally {
+      setSubmitting(false);
+    }
   };
   return (
     <Dialog title="Change password" onClose={onClose} footer={<>
       <button type="button" className="st-btn st-btn--secondary" onClick={onClose}>Cancel</button>
-      <button type="button" className="st-btn" onClick={submit}>Update password</button>
+      <button type="button" className="st-btn" disabled={submitting} onClick={submit}>
+        {submitting ? 'Updating...' : 'Update password'}
+      </button>
     </>}>
       <div className="st-stack">
         <Field id="st-pw-current" label="Current password"><input id="st-pw-current" type="password" autoComplete="current-password" className="st-input" value={form.current} onChange={set('current')} /></Field>
@@ -230,7 +242,7 @@ function PasswordDialog({ onClose, onDone }: { onClose: () => void; onDone: () =
 /* ---------- Page ---------- */
 export default function SettingsPage() {
   const { user } = useAuth();
-  const { theme: currentAppTheme, setTheme: setAppTheme } = useTheme();
+  const { theme: currentAppTheme, resolvedTheme, setTheme: setAppTheme } = useTheme();
   const isAdmin = user?.role === 'Administrator';
   const effectiveSections = isAdmin ? ADMIN_SECTIONS : SECTIONS;
   const [saved, setSaved] = useState<SettingsData>(load);
@@ -384,6 +396,13 @@ export default function SettingsPage() {
     if (draft.preferences.theme) {
       setAppTheme(draft.preferences.theme as any);
     }
+    if (user) {
+      authApi.updateMe({
+        full_name: draft.profile.fullName,
+        phone_number: draft.profile.phone,
+        preferences: draft.preferences,
+      }).catch(() => {});
+    }
     notify(ok ? 'Settings saved' : 'Saved for this session only: browser storage is full');
     return true;
   };
@@ -416,7 +435,7 @@ export default function SettingsPage() {
     const payload = { exportedAt: new Date().toISOString(), settings: { ...saved, profile: { ...saved.profile, avatar: saved.profile.avatar ? '[image omitted]' : null } }, savedBusinessData: stored };
     const url = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
     const a = document.createElement('a');
-    a.href = url; a.download = 'venture-blueprint-my-data.json';
+    a.href = url; a.download = 'corpsetu-my-data.json';
     document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
     notify('Your data has been downloaded');
   };
@@ -465,7 +484,7 @@ export default function SettingsPage() {
   );
 
   return (
-    <div className="st-page" data-theme={saved.preferences.theme === 'system' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : saved.preferences.theme}>
+    <div className="st-page" data-theme={resolvedTheme}>
       <header className="st-header">
         <Avatar name={profile.fullName} src={saved.profile.avatar} size="lg" />
         <div className="st-header__main">
@@ -674,7 +693,7 @@ export default function SettingsPage() {
       </div>
 
       {dialog?.kind === 'confirm' && <ConfirmDialog d={dialog} onCancel={closeDialog} />}
-      {dialog?.kind === 'password' && <PasswordDialog onClose={closeDialog} onDone={() => { commitSecurity({ passwordChanged: '1 Nov 2026' }); closeDialog(); notify('Password updated'); }} />}
+      {dialog?.kind === 'password' && <PasswordDialog onClose={closeDialog} onDone={() => { commitSecurity({ passwordChanged: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) }); closeDialog(); notify('Password updated successfully'); }} />}
       {dialog?.kind === 'unsaved' && (
         <Dialog title="You have unsaved changes" onClose={closeDialog} footer={<>
           <button type="button" className="st-btn st-btn--secondary" onClick={closeDialog}>Keep editing</button>

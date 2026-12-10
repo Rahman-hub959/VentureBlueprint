@@ -84,8 +84,8 @@ export const FeaturesPage: React.FC = () => {
 
       <div className="glass-panel p-8 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-6 transition-colors">
         <div>
-          <h3 className="text-xl font-extrabold text-slate-900 dark:text-white">Experience the full platform locally</h3>
-          <p className="text-xs text-slate-700 dark:text-slate-300 mt-1 font-medium">Start your company project and test all features with zero cloud dependencies.</p>
+          <h3 className="text-xl font-extrabold text-slate-900 dark:text-white">Experience the full CorpSetu suite</h3>
+          <p className="text-xs text-slate-700 dark:text-slate-300 mt-1 font-medium">Start your incorporation or book a CS, CA &amp; Legal specialist consultation directly from one unified portal.</p>
         </div>
         <Link to="/register" className="glass-button-primary text-xs py-3 px-6 whitespace-nowrap font-bold shadow-md">
           <span>Get Started</span>

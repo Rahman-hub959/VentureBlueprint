@@ -319,7 +319,8 @@ def send_consultation_confirmation_email(
     alt_phone_str = alternate_phone or "Not provided"
     comp_str = f" for {company_name}" if company_name else ""
     srv_str = service_category or topic
-    pdf_url = pdf_download_url or f"{settings.PORTAL_URL}/api/v1/consultations/{reference_id}/pdf"
+    raw_pdf = pdf_download_url or f"/api/v1/consultations/{reference_id}/pdf"
+    pdf_url = raw_pdf if raw_pdf.startswith("http") else f"{settings.BACKEND_URL.rstrip('/')}{raw_pdf}"
 
     body_text = f"""Dear {name},
 

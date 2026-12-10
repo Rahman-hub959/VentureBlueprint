@@ -158,7 +158,7 @@ export const ConsultationsPage: React.FC = () => {
       {/* ───────────────────────────────────────────────────────────── */}
       {/* HEADER BANNER                                                 */}
       {/* ───────────────────────────────────────────────────────────── */}
-      <div className="spatial-card-navy p-6 sm:p-8 rounded-3xl text-white shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative overflow-hidden">
+      <div className="spatial-banner-navy p-6 sm:p-8 rounded-3xl text-white shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative overflow-hidden">
         <div className="space-y-2 max-w-2xl z-10">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-[#C59B27] text-xs font-bold">
             <CalendarCheck className="w-4 h-4" />

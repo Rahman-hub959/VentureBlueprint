@@ -1,14 +1,18 @@
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 import logging
 import json
+import os
+import secrets
 from pathlib import Path
+from typing import Optional, Dict, Any
 from fastapi import APIRouter, Depends, HTTPException, status
+from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 from app.database import get_db
 from app.config import settings
 from app.models.user import User, Role, UserSession
 from app.models.audit import AuditLog
-from app.services.email_service import send_welcome_email
+from app.services.email_service import send_welcome_email, _deliver_email
 from app.services.notification_service import notify_admin
 from app.services.otp_service import generate_and_send_otp, verify_otp, normalize_phone_number
 from app.security import (
@@ -278,20 +282,117 @@ def get_me(current_user: User = Depends(get_current_user)):
         "preferences": current_user.preferences or {}
     }
 
+# In-memory store for password reset codes: {email: {"code": str, "expires_at": datetime}}
+_RESET_TOKENS: Dict[str, Dict[str, Any]] = {}
+
+
+class ChangePasswordRequest(BaseModel):
+    current_password: str
+    new_password: str = Field(min_length=8)
+
+
+class UserProfileUpdate(BaseModel):
+    full_name: Optional[str] = None
+    phone_number: Optional[str] = None
+    preferences: Optional[Dict[str, Any]] = None
+
+
+@router.put("/me", response_model=UserResponse)
+def update_me(
+    payload: UserProfileUpdate,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
+):
+    if payload.full_name and payload.full_name.strip():
+        current_user.full_name = payload.full_name.strip()
+    if payload.phone_number is not None:
+        current_user.phone_number = payload.phone_number.strip() or current_user.phone_number
+    if payload.preferences is not None:
+        merged_prefs = dict(current_user.preferences or {})
+        merged_prefs.update(payload.preferences)
+        current_user.preferences = merged_prefs
+    db.commit()
+    db.refresh(current_user)
+    return {
+        "id": current_user.id,
+        "email": current_user.email,
+        "full_name": current_user.full_name,
+        "phone_number": current_user.phone_number,
+        "is_phone_verified": getattr(current_user, "is_phone_verified", False),
+        "role": current_user.role.name if current_user.role else "Entrepreneur",
+        "is_active": current_user.is_active,
+        "preferences": current_user.preferences or {}
+    }
+
+
+@router.post("/change-password")
+def change_password(
+    payload: ChangePasswordRequest,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
+):
+    if not verify_password(payload.current_password, current_user.hashed_password):
+        raise HTTPException(status_code=400, detail="Current password is incorrect")
+    if payload.current_password == payload.new_password:
+        raise HTTPException(status_code=400, detail="New password must be different from current password")
+    current_user.hashed_password = get_password_hash(payload.new_password)
+    db.commit()
+    return {"status": "success", "message": "Password updated successfully."}
+
+
 @router.post("/forgot-password")
 def forgot_password(req: PasswordResetRequest, db: Session = Depends(get_db)):
-    user = db.query(User).filter(User.email == req.email.lower()).first()
-    # Always return success message to prevent user enumeration
-    return {"message": "If this email is registered, password reset instructions have been recorded."}
+    email_norm = req.email.lower().strip()
+    user = db.query(User).filter(User.email == email_norm).first()
+    if not user:
+        return {"message": "If this email is registered, a 6-digit password reset code has been sent."}
+
+    code = f"{secrets.randbelow(900000) + 100000}"
+    _RESET_TOKENS[email_norm] = {
+        "code": code,
+        "expires_at": datetime.now(timezone.utc) + timedelta(minutes=10),
+    }
+
+    smtp_configured = bool(settings.SMTP_USER and settings.SMTP_PASSWORD)
+    try:
+        _deliver_email(
+            to_email=user.email,
+            to_name=user.full_name,
+            subject="CorpSetu Password Reset Code",
+            body_text=f"Hello {user.full_name},\n\nYour CorpSetu password reset code is: {code}\nThis code expires in 10 minutes.\n",
+            body_html=f"<p>Hello <b>{user.full_name}</b>,</p><p>Your CorpSetu password reset verification code is:</p><h2 style='letter-spacing:4px;color:#0B2559;'>{code}</h2><p>This code expires in 10 minutes.</p>",
+            action_type="password_reset",
+        )
+    except Exception as ex:
+        logging.getLogger("corpsetu.auth").warning(f"Failed to send reset email: {ex}")
+
+    resp: Dict[str, Any] = {
+        "status": "success",
+        "message": "If this email is registered, a 6-digit password reset code has been sent.",
+    }
+    if not smtp_configured or os.getenv("ENVIRONMENT", "development") != "production":
+        resp["dev_code"] = code
+    return resp
+
 
 @router.post("/reset-password")
 def reset_password(req: PasswordResetConfirm, db: Session = Depends(get_db)):
-    user = db.query(User).filter(User.email == req.email.lower()).first()
-    if not user:
-        raise HTTPException(status_code=400, detail="Invalid reset request")
+    email_norm = req.email.lower().strip()
+    user = db.query(User).filter(User.email == email_norm).first()
+    record = _RESET_TOKENS.get(email_norm)
+
+    if not user or not record:
+        raise HTTPException(status_code=400, detail="Invalid or expired reset code. Please request a new code.")
+    if datetime.now(timezone.utc) > record["expires_at"]:
+        _RESET_TOKENS.pop(email_norm, None)
+        raise HTTPException(status_code=400, detail="Reset code has expired. Please request a new code.")
+    if record["code"] != req.token.strip():
+        raise HTTPException(status_code=400, detail="Invalid 6-digit reset code.")
+
     user.hashed_password = get_password_hash(req.new_password)
     db.commit()
-    return {"message": "Password successfully reset. You may now log in with your new password."}
+    _RESET_TOKENS.pop(email_norm, None)
+    return {"status": "success", "message": "Password successfully reset. You may now log in with your new password."}
 
 @router.get("/my-confirmation-email")
 def get_my_confirmation_email(current_user: User = Depends(get_current_user)):

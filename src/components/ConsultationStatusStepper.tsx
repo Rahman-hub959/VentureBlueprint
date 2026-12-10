@@ -20,7 +20,7 @@ import {
   Calendar,
   XCircle,
 } from "lucide-react";
-import { ConsultationItem } from "../api/client";
+import { ConsultationItem, consultationsApi } from "../api/client";
 
 interface Props {
   consultation: ConsultationItem;
@@ -272,7 +272,7 @@ export const ConsultationStatusStepper: React.FC<Props> = ({
           )}
 
           <a
-            href={`/api/v1/consultations/${consultation.id}/pdf`}
+            href={consultationsApi.getPdfUrl(consultation.id, consultation.pdf_summary_url)}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-[#0B2559] dark:text-slate-200 text-xs font-bold transition-all shadow-xs"

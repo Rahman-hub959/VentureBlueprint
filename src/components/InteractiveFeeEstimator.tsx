@@ -291,7 +291,7 @@ export const InteractiveFeeEstimator: React.FC<InteractiveFeeEstimatorProps> = (
       </div>
 
       {/* Summary Box & CTA */}
-      <div className="p-5 sm:p-6 rounded-2xl spatial-card-navy text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div className="p-5 sm:p-6 rounded-2xl spatial-banner-navy text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div className="space-y-1.5 max-w-lg">
           <div className="flex items-center gap-2 text-xs font-bold text-amber-300">
             <Sparkles className="w-4 h-4 text-[#C59B27]" />

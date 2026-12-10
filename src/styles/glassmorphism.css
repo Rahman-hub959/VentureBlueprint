@@ -420,6 +420,21 @@ html.dark select option {
   box-shadow: 0 6px 28px -2px rgba(11, 37, 89, 0.35);
 }
 
+/* Deep Navy Hero/CTA Banner & Floating Pill (Guaranteed high-contrast white text in Light & Dark modes) */
+.spatial-banner-navy {
+  background: linear-gradient(135deg, #0B2559 0%, #14377D 65%, #0F2F6B 100%);
+  color: #ffffff;
+  border: 1px solid rgba(197, 155, 39, 0.38);
+  box-shadow: 0 12px 30px -6px rgba(11, 37, 89, 0.42), 0 4px 12px -2px rgba(0, 0, 0, 0.15);
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease;
+}
+
+.dark .spatial-banner-navy {
+  background: linear-gradient(135deg, #081A42 0%, #102B63 65%, #0B2559 100%);
+  border: 1px solid rgba(197, 155, 39, 0.48);
+  box-shadow: 0 12px 32px -6px rgba(0, 0, 0, 0.65);
+}
+
 .spatial-surface {
   background: rgba(255, 255, 255, 0.96);
   border: 1px solid rgba(226, 232, 240, 0.85);

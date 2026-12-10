@@ -573,7 +573,7 @@ export const AdminConsultationsPage: React.FC = () => {
                         )}
                         <div className="flex items-center gap-2 mt-1.5">
                           <a
-                            href={`/api/v1/consultations/${item.id}/pdf`}
+                            href={consultationsApi.getPdfUrl(item.id, item.pdf_summary_url)}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-500/10 text-[#C59B27] hover:bg-amber-500/20 border border-amber-500/20 font-bold text-[10.5px] transition-all cursor-pointer"
@@ -733,7 +733,7 @@ export const AdminConsultationsPage: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => handleOpenActionModal(item)}
-                            title="Full Record &amp; Specialist Assignment"
+                            title="Full Record & Specialist Assignment"
                             className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
                           >
                             <Edit3 className="w-3.5 h-3.5" />

@@ -14,7 +14,7 @@ export const PublicLayout: React.FC = () => {
       <PublicNavbar />
 
       {/* Page Main Content */}
-      <main className="flex-1 pt-24 pb-16 relative z-10">
+      <main className="flex-1 pt-24 pb-24 relative z-10">
         <Outlet />
       </main>
 
